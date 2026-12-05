@@ -30,7 +30,11 @@ export async function GET(req: NextRequest) {
     }
 
     let target: { mint: string; decimals: number | null; symbol: string } | null = null;
-    if (asset.type === "pack") target = await solanaPlatform(MAINNET_COIN[asset.pack.key] ?? asset.pack.cgId);
+    if (asset.type === "pack") {
+      const t = await solanaPlatform(MAINNET_COIN[asset.pack.key] ?? asset.pack.cgId);
+      // Use the token's usual spelling (cbBTC, GLDx) rather than Coingecko's upper-cased symbol.
+      if (t) target = { ...t, symbol: asset.pack.key === "btc" ? "cbBTC" : asset.pack.symbol };
+    }
     else {
       const { token } = await onchainToken(asset.address);
       target = { mint: asset.address, decimals: (token as any).decimals ?? null, symbol: token.symbol };
