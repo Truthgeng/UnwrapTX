@@ -5,7 +5,7 @@
  * IDL can be found at `target/idl/unwrap.json`.
  */
 export type Unwrap = {
-  "address": "GSCMLr5QB7cCNiUHdyTp2wTBrfpSNmPFDgWPshoiD6fh",
+  "address": "8oBtFSjfmns3RFB1enQwSxCGAectyfEzLQj41Nmwi8nM",
   "metadata": {
     "name": "unwrap",
     "version": "0.1.0",

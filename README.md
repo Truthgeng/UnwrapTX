@@ -40,7 +40,7 @@ The safety check blocks a token unless it has at least $50,000 of pool liquidity
 
 ## How Solana is used
 
-**Escrow program** (`programs/unwrap`, Anchor 1.2): `GSCMLr5QB7cCNiUHdyTp2wTBrfpSNmPFDgWPshoiD6fh`
+**Escrow program** (`programs/unwrap`, Anchor 1.2): `8oBtFSjfmns3RFB1enQwSxCGAectyfEzLQj41Nmwi8nM`
 
 | Instruction | Signer | What it does |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ The safety check blocks a token unless it has at least $50,000 of pool liquidity
 - `web/tests/e2e.ts`: 15 end-to-end checks through the real API routes and program, against a Coingecko stand-in that returns the same response shapes. They cover sending, hidden contents before opening, the growth story, claiming, a blocked token refused server-side, a BONK gift, My gifts and the demo cap.
 
 ```bash
-solana-test-validator --reset --bpf-program GSCMLr5QB7cCNiUHdyTp2wTBrfpSNmPFDgWPshoiD6fh target/deploy/unwrap.so
+solana-test-validator --reset --bpf-program 8oBtFSjfmns3RFB1enQwSxCGAectyfEzLQj41Nmwi8nM target/deploy/unwrap.so
 npm test                         # program tests
 cd web && npm run build && npx tsx tests/e2e.ts
 ```

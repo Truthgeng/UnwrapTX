@@ -6,10 +6,10 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-unwrap = "GSCMLr5QB7cCNiUHdyTp2wTBrfpSNmPFDgWPshoiD6fh"
+unwrap = "8oBtFSjfmns3RFB1enQwSxCGAectyfEzLQj41Nmwi8nM"
 
 [programs.devnet]
-unwrap = "GSCMLr5QB7cCNiUHdyTp2wTBrfpSNmPFDgWPshoiD6fh"
+unwrap = "8oBtFSjfmns3RFB1enQwSxCGAectyfEzLQj41Nmwi8nM"
 
 [provider]
 cluster = "devnet"

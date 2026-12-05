@@ -9,7 +9,7 @@ use anchor_lang::prelude::*;
 use anchor_spl::associated_token::AssociatedToken;
 use anchor_spl::token::{self, CloseAccount, Mint, Token, TokenAccount, Transfer};
 
-declare_id!("GSCMLr5QB7cCNiUHdyTp2wTBrfpSNmPFDgWPshoiD6fh");
+declare_id!("8oBtFSjfmns3RFB1enQwSxCGAectyfEzLQj41Nmwi8nM");
 
 /// How long after the open time the sender must wait before reclaiming an
 /// unclaimed gift.
