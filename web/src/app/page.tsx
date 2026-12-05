@@ -8,9 +8,8 @@ export default function Home() {
       <section className="relative mx-auto max-w-[1240px] px-4 pt-28 md:px-6 md:pt-36">
         <div className="rise text-center">
           <div className="mono mx-auto mb-6 flex w-fit items-center gap-2 text-xs text-[var(--color-mute)]">
-            <span className="chip chip-gecko">Priced by Coingecko</span>
-            <span aria-hidden>×</span>
-            <span className="chip chip-sol">Locked on Solana</span>
+            <span className="chip chip-gecko">Prices from Coingecko data</span>
+            <span className="chip chip-sol">Runs on Solana</span>
           </div>
           <h1 className="mx-auto max-w-4xl text-[46px] font-black leading-[0.95] tracking-[-0.045em] text-[var(--color-ink)] sm:text-7xl md:text-[92px]">
             Give a gift that grows.

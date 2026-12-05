@@ -9,7 +9,7 @@ export default function Footer() {
           </a>
           . Growth figures and safety verdicts are Unwrap&apos;s own calculations. Not financial advice.
         </p>
-        <p>Built for Long Tail, a Coingecko API x Superteam hackathon on Solana.</p>
+        <p className="md:text-right">Built for Long Tail, a Coingecko API x Superteam hackathon on Solana.<br />Unwrap is independent and not affiliated with Coingecko or the Solana Foundation.</p>
       </div>
     </footer>
   );
