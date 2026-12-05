@@ -56,11 +56,16 @@ export class DemoWalletAdapter extends BaseSignerWalletAdapter {
   }
 
   async connect() {
-    if (this._keypair || this._connecting) return;
+    // Re-announce if already connected: the provider may have attached its
+    // listener after the first announcement.
+    if (this._keypair) return void this.emit("connect", this._keypair.publicKey);
+    if (this._connecting) return;
     this._connecting = true;
     try {
       const kp = loadDemoKeypair(true);
       if (!kp) throw new Error("This browser blocks local storage, so the demo wallet can't start");
+      // Let React attach the provider's listeners for a freshly selected wallet first.
+      await new Promise((r) => setTimeout(r, 0));
       this._keypair = kp;
       this.emit("connect", kp.publicKey);
       void topUpDemo(kp.publicKey).then(() => window.dispatchEvent(new Event("unwrap:demo-funded")));
