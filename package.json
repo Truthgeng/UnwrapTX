@@ -1,0 +1,19 @@
+{
+  "name": "unwrap-program",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "tsx tests/unwrap.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "^1.2.2",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0",
+    "bn.js": "^5.2.5"
+  }
+}

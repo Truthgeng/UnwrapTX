@@ -1,0 +1,16 @@
+[toolchain]
+package_manager = "npm"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+unwrap = "GSCMLr5QB7cCNiUHdyTp2wTBrfpSNmPFDgWPshoiD6fh"
+
+[programs.devnet]
+unwrap = "GSCMLr5QB7cCNiUHdyTp2wTBrfpSNmPFDgWPshoiD6fh"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/id.json"

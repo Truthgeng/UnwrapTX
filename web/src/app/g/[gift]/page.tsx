@@ -1,0 +1,301 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { useParams } from "next/navigation";
+import Link from "next/link";
+import { PublicKey, Transaction } from "@solana/web3.js";
+import { useConnection, useWallet } from "@solana/wallet-adapter-react";
+import { useWalletModal } from "@solana/wallet-adapter-react-ui";
+import Countdown from "@/components/Countdown";
+import GiftBox from "@/components/GiftBox";
+import GrowthChart from "@/components/GrowthChart";
+import ShareCard from "@/components/ShareCard";
+import { explorerAddr, explorerTx } from "@/lib/chain";
+import { dateLabel, money, pct, shortAddr, tokenAmount } from "@/lib/format";
+import { readGiftHash, type GiftDetails } from "@/lib/link";
+import { themeByKey } from "@/lib/packs";
+import type { Keypair } from "@solana/web3.js";
+
+type Story = {
+  gift: string;
+  status: "locked" | "claimed" | "returned";
+  unlockTs: number;
+  createdTs: number;
+  settledTs: number;
+  recipient: string | null;
+  open: boolean;
+  now: number;
+  asset?: { ref: string; name: string; symbol: string; image: string | null };
+  tokens?: number;
+  currency?: string;
+  valueNow?: number;
+  valueAtSend?: number;
+  change?: number;
+  series?: [number, number][];
+};
+
+const seenKey = (g: string) => `unwrap.opened.${g}`;
+
+export default function GiftPage() {
+  const { gift } = useParams<{ gift: string }>();
+  const [key, setKey] = useState<Keypair | null>(null);
+  const [details, setDetails] = useState<GiftDetails | null>(null);
+  const [ready, setReady] = useState(false);
+  const [story, setStory] = useState<Story | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [revealed, setRevealed] = useState(false);
+  const [opening, setOpening] = useState(false);
+
+  useEffect(() => {
+    const h = readGiftHash(window.location.hash);
+    setKey(h.key);
+    setDetails(h.details);
+    try { setRevealed(localStorage.getItem(seenKey(gift)) === "1"); } catch {}
+    setReady(true);
+  }, [gift]);
+
+  const load = useCallback(async (reveal: boolean) => {
+    if (!details) return;
+    setError(null);
+    try {
+      const qs = new URLSearchParams({ gift, asset: details.a, currency: details.c, reveal: reveal ? "1" : "0", sent: String(details.v) });
+      const r = await fetch(`/api/gift/story?${qs}`);
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || "Could not load the gift");
+      setStory(j);
+    } catch (e: any) {
+      setError(e.message);
+    }
+  }, [gift, details]);
+
+  useEffect(() => { if (ready) load(revealed); }, [ready, revealed, load]);
+
+  async function unwrap() {
+    setOpening(true);
+    await new Promise((r) => setTimeout(r, 950)); // let the lid lift
+    try { localStorage.setItem(seenKey(gift), "1"); } catch {}
+    setRevealed(true);
+    setOpening(false);
+  }
+
+  const theme = themeByKey(details?.t || "christmas");
+
+  if (ready && !details) {
+    return (
+      <Shell>
+        <div className="glass p-8 text-center">
+          <h1 className="text-2xl font-bold">This gift link is incomplete</h1>
+          <p className="mt-2 text-[var(--color-mute)]">Ask the sender to share the full link again. The part after the # holds the key.</p>
+        </div>
+      </Shell>
+    );
+  }
+
+  if (error) {
+    return (
+      <Shell>
+        <div className="glass p-8 text-center">
+          <h1 className="text-2xl font-bold">We could not open this gift</h1>
+          <p className="mt-2 text-[var(--color-mute)]">{error}</p>
+          <button className="btn btn-ghost mt-5" onClick={() => load(revealed)}>Try again</button>
+        </div>
+      </Shell>
+    );
+  }
+
+  if (!story) {
+    return (
+      <Shell>
+        <div className="glass grid place-items-center p-16">
+          <div className="h-10 w-10 animate-spin rounded-full border-2 border-white/20 border-t-[var(--color-gold)]" />
+        </div>
+      </Shell>
+    );
+  }
+
+  // Locked: countdown, no contents.
+  if (!story.open) {
+    return (
+      <Shell>
+        <div className="glass p-8 text-center md:p-12">
+          <p className="text-sm text-[var(--color-mute)]">{theme.greeting}</p>
+          <h1 className="mt-1 text-3xl font-bold tracking-tight md:text-4xl">{details!.f} sent you a gift</h1>
+          <div className="my-8"><GiftBox theme={details!.t} size={210} /></div>
+          <p className="mb-4 text-[var(--color-mute)]">It opens {new Date(story.unlockTs * 1000).toLocaleString("en-GB", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}</p>
+          <Countdown to={story.unlockTs} onDone={() => setTimeout(() => load(false), 1500)} />
+          <p className="mt-6 text-xs text-[var(--color-dim)]">What&apos;s inside stays a surprise until then. It is locked on Solana; nobody can take it out early.</p>
+        </div>
+      </Shell>
+    );
+  }
+
+  // Open but not yet unwrapped.
+  if (!revealed) {
+    return (
+      <Shell>
+        <div className="glass p-8 text-center md:p-12">
+          <p className="text-sm text-[var(--color-mute)]">{theme.greeting}</p>
+          <h1 className="mt-1 text-3xl font-bold tracking-tight md:text-4xl">Your gift from {details!.f} is ready</h1>
+          <div className="my-8"><GiftBox open={opening} theme={details!.t} size={230} /></div>
+          <button className="btn btn-gold !px-8 !py-4 text-base" onClick={unwrap} disabled={opening}>
+            {opening ? "Unwrapping…" : "Unwrap it"}
+          </button>
+        </div>
+      </Shell>
+    );
+  }
+
+  if (story.valueNow == null) {
+    return (
+      <Shell>
+        <div className="glass grid place-items-center p-16">
+          <div className="h-10 w-10 animate-spin rounded-full border-2 border-white/20 border-t-[var(--color-gold)]" />
+        </div>
+      </Shell>
+    );
+  }
+
+  const cur = story.currency!;
+  const up = (story.change ?? 0) >= 0;
+  const isToken = story.asset!.ref.startsWith("token:");
+
+  return (
+    <Shell>
+      <div className="rise grid grid-cols-1 gap-5 lg:grid-cols-[1.3fr_1fr]">
+        <div className="glass p-6 md:p-8">
+          <p className="text-sm text-[var(--color-mute)]">{theme.greeting} from {details!.f}</p>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <h1 className="text-2xl font-bold tracking-tight md:text-3xl">{story.asset!.name}</h1>
+            <span className="chip">{story.asset!.symbol}</span>
+            {isToken && <span className="chip" style={{ color: "var(--color-gold-2)", borderColor: "rgba(233,185,73,0.5)" }}>High risk</span>}
+          </div>
+          {details!.n && <blockquote className="mt-5 border-l-2 border-[var(--color-gold)] pl-4 text-lg leading-relaxed">{details!.n}</blockquote>}
+
+          <div className="mt-7 grid grid-cols-2 gap-4">
+            <div>
+              <div className="text-xs text-[var(--color-mute)]">Worth today</div>
+              <div className="text-3xl font-extrabold tabular-nums md:text-4xl">{money(story.valueNow, cur)}</div>
+              <div className="mt-1 text-sm font-semibold" style={{ color: up ? "var(--color-up)" : "var(--color-down)" }}>
+                {pct(story.change!)} since it was sent
+              </div>
+            </div>
+            <div>
+              <div className="text-xs text-[var(--color-mute)]">When {details!.f} sent it</div>
+              <div className="text-2xl font-bold tabular-nums text-[var(--color-mute)]">{money(story.valueAtSend!, cur)}</div>
+              <div className="mt-1 text-sm text-[var(--color-mute)]">{dateLabel(story.createdTs)}</div>
+            </div>
+          </div>
+
+          <div className="mt-6">
+            <GrowthChart series={story.series!} currency={cur} sentTs={story.createdTs} />
+            <p className="mt-2 text-xs text-[var(--color-dim)]">
+              {tokenAmount(story.tokens!)} {story.asset!.symbol} valued with Coingecko prices in {cur.toUpperCase()}. Data provided by CoinGecko; growth is Unwrap&apos;s calculation.
+            </p>
+          </div>
+        </div>
+
+        <div className="space-y-5">
+          <ClaimPanel story={story} linkKey={key} onClaimed={() => load(true)} />
+          <ShareCard
+            from={details!.f}
+            assetName={story.asset!.name}
+            change={story.change!}
+            valueNow={money(story.valueNow, cur)}
+            theme={details!.t}
+          />
+          <p className="px-1 text-xs text-[var(--color-dim)]">
+            Devnet demo: this is a test token pegged to {story.asset!.symbol}&apos;s real price.{" "}
+            <a className="underline" href={explorerAddr(story.gift)} target="_blank" rel="noreferrer">See the gift on Solana Explorer</a>.
+          </p>
+        </div>
+      </div>
+    </Shell>
+  );
+}
+
+function ClaimPanel({ story, linkKey, onClaimed }: { story: Story; linkKey: Keypair | null; onClaimed: () => void }) {
+  const { connection } = useConnection();
+  const { publicKey } = useWallet();
+  const { setVisible } = useWalletModal();
+  const [mode, setMode] = useState<"keep" | "claim">("keep");
+  const [addr, setAddr] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [sig, setSig] = useState<string | null>(null);
+
+  useEffect(() => { if (publicKey && !addr) setAddr(publicKey.toBase58()); }, [publicKey, addr]);
+
+  if (story.status === "claimed") {
+    return (
+      <div className="glass p-6">
+        <h2 className="font-semibold">Claimed</h2>
+        <p className="mt-1 text-sm text-[var(--color-mute)]">
+          Sent to <a className="underline" href={explorerAddr(story.recipient!)} target="_blank" rel="noreferrer">{shortAddr(story.recipient!)}</a> on {dateLabel(story.settledTs)}. This page keeps tracking what it is worth.
+        </p>
+        {sig && <a className="mt-2 inline-block text-xs underline" href={explorerTx(sig)} target="_blank" rel="noreferrer">View the claim transaction</a>}
+      </div>
+    );
+  }
+  if (story.status === "returned") {
+    return <div className="glass p-6 text-sm text-[var(--color-mute)]">This gift went back to its sender after 90 days unclaimed.</div>;
+  }
+
+  async function claim() {
+    setError(null);
+    if (!linkKey) return setError("This link has no key, so it cannot claim the gift.");
+    let recipient: PublicKey;
+    try { recipient = new PublicKey(addr.trim()); } catch { return setError("That is not a Solana wallet address."); }
+    setBusy(true);
+    try {
+      const r = await fetch("/api/gift/claim", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ gift: story.gift, recipient: recipient.toBase58() }) });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || "Could not claim");
+      const tx = Transaction.from(Buffer.from(j.tx, "base64"));
+      tx.partialSign(linkKey);
+      const signature = await connection.sendRawTransaction(tx.serialize());
+      const conf = await connection.confirmTransaction({ signature, blockhash: tx.recentBlockhash!, lastValidBlockHeight: j.lastValidBlockHeight }, "confirmed");
+      if (conf.value.err) throw new Error("The claim failed on devnet. Try again.");
+      setSig(signature);
+      onClaimed();
+    } catch (e: any) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="glass p-6">
+      <div className="flex gap-2">
+        <button className="chip select-card" data-on={mode === "keep"} onClick={() => setMode("keep")}>Keep it here</button>
+        <button className="chip select-card" data-on={mode === "claim"} onClick={() => setMode("claim")}>Claim to a wallet</button>
+      </div>
+      {mode === "keep" ? (
+        <p className="mt-4 text-sm leading-relaxed text-[var(--color-mute)]">
+          It stays safely locked in the gift. Keep this link and come back any time to see what it is worth. No wallet needed.
+        </p>
+      ) : (
+        <div className="mt-4 space-y-3">
+          <p className="text-sm text-[var(--color-mute)]">Move it to your own Solana wallet. Unwrap pays the network fee.</p>
+          <input className="field font-mono text-xs" placeholder="Your Solana wallet address" value={addr} onChange={(e) => setAddr(e.target.value)} />
+          {!publicKey && <button className="text-xs underline text-[var(--color-mute)]" onClick={() => setVisible(true)}>Or connect a wallet to fill it in</button>}
+          {error && <p className="text-sm text-[var(--color-down)]">{error}</p>}
+          <button className="btn btn-gold w-full" disabled={busy || addr.trim().length < 32} onClick={claim}>
+            {busy ? "Claiming…" : "Claim my gift"}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Shell({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="mx-auto max-w-[1100px] px-4 pt-28 md:px-6 md:pt-32">
+      {children}
+      <p className="mt-6 text-center text-sm text-[var(--color-mute)]">
+        Want to send one back? <Link href="/send" className="underline">Wrap a gift</Link>
+      </p>
+    </div>
+  );
+}
