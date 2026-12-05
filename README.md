@@ -97,7 +97,13 @@ Import the repo, set the root directory to `web`, and add the variables from `.e
 
 ## Design
 
-Near-black ground, warm gold and berry red: Unwrap's own palette, chosen for the Christmas launch. Inter type. Respects `prefers-reduced-motion`.
+Unwrap follows the Long Tail hackathon look, with colours taken from each brand's own site:
+
+- **Page**: the Long Tail grid (#FBF9F7 ground, #F0EDEA 60px grid), navy ink #020817, JetBrains Mono labels and the prize yellow #FAD84B.
+- **Coingecko** (coingecko.com): green #4BCC00 with deep green #19412D text for actions and prices, lime tints #E8FCC9 and #A6EF5F, red #FF3A33 for losses and the Christmas ribbon. Inter type.
+- **Solana** (solana.com): night #0D0C11 with a lavender #CA9FF5 to mint #55E9AB edge for everything on chain: the lock, the escrow, the countdown.
+
+Unwrap keeps its own name and mark; Coingecko appears only as the data credit. Respects `prefers-reduced-motion`.
 
 ## Not financial advice
 

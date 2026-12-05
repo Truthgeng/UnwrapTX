@@ -133,7 +133,7 @@ export default function SendPage() {
         {step < 5 && (
           <ol className="flex gap-1.5 text-xs text-[var(--color-mute)]" aria-label="Progress">
             {["Gift", "Amount", "Wrap", "Send"].map((s, i) => (
-              <li key={s} className="chip" style={step === i + 1 ? { color: "var(--color-paper)", borderColor: "rgba(233,185,73,0.6)" } : undefined}>
+              <li key={s} className={`chip mono ${step === i + 1 ? "chip-gecko" : ""}`}>
                 {s}
               </li>
             ))}
@@ -159,7 +159,7 @@ export default function SendPage() {
                   <button
                     key={p.key}
                     onClick={() => { setAsset(`pack:${p.key}`); setTokenReport(null); }}
-                    className="select-card rounded-2xl border border-[var(--color-line)] bg-black/20 p-4 text-left"
+                    className="select-card rounded-2xl border border-[var(--color-line)] bg-white p-4 text-left"
                     data-on={asset === `pack:${p.key}`}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -172,7 +172,7 @@ export default function SendPage() {
                     </div>
                   </button>
                 ))}
-                {!packs && !packsError && Array.from({ length: 6 }, (_, i) => <div key={i} className="h-[110px] animate-pulse rounded-2xl bg-white/5" />)}
+                {!packs && !packsError && Array.from({ length: 6 }, (_, i) => <div key={i} className="h-[110px] animate-pulse rounded-2xl bg-[var(--color-grid)]" />)}
               </div>
               <div className="mt-6 border-t border-[var(--color-line)] pt-6">
                 <h3 className="font-semibold">Or any Solana token</h3>
@@ -214,12 +214,12 @@ export default function SendPage() {
               </div>
               {priceLocal && amt > 0 && (
                 <p className="mt-5 text-sm text-[var(--color-mute)]">
-                  About <b className="text-[var(--color-paper)]">{tokenAmount(amt / priceLocal)} {assetSymbol}</b> at today&apos;s price.
+                  About <b className="text-[var(--color-ink)]">{tokenAmount(amt / priceLocal)} {assetSymbol}</b> at today&apos;s price.
                 </p>
               )}
               {tokenReport && (
                 <p className="mt-5 text-sm text-[var(--color-mute)]">
-                  About <b className="text-[var(--color-paper)]">{tokenAmount((amt / (tokenReport.priceUsd || 1)) / ((packs?.packs.find((p) => p.key === "usd")?.priceLocal ?? 1)))} {tokenReport.symbol}</b> at today&apos;s price.
+                  About <b className="text-[var(--color-ink)]">{tokenAmount((amt / (tokenReport.priceUsd || 1)) / ((packs?.packs.find((p) => p.key === "usd")?.priceLocal ?? 1)))} {tokenReport.symbol}</b> at today&apos;s price.
                 </p>
               )}
             </div>
@@ -254,7 +254,7 @@ export default function SendPage() {
                     ["date", "Pick a date", "Birthday, New Year, anything"],
                     ["demo", "In 2 minutes", "For trying the countdown"],
                   ] as const).map(([k, t, s]) => (
-                    <button key={k} onClick={() => setOpenMode(k)} className="select-card rounded-2xl border border-[var(--color-line)] bg-black/20 p-3 text-left" data-on={openMode === k}>
+                    <button key={k} onClick={() => setOpenMode(k)} className="select-card rounded-2xl border border-[var(--color-line)] bg-white p-3 text-left" data-on={openMode === k}>
                       <div className="font-medium">{t}</div>
                       <div className="text-xs text-[var(--color-mute)]">{s}</div>
                     </button>
@@ -279,13 +279,13 @@ export default function SendPage() {
                 <Row k="Network" v="Solana devnet (test tokens, no real money)" />
               </dl>
               {wallet.publicKey && balance != null && balance < 0.05 && (
-                <p className="mt-4 rounded-xl border border-[rgba(233,185,73,0.4)] p-3 text-sm">
+                <p className="mt-4 rounded-xl border border-[var(--color-prize)] bg-[#fff8db] p-3 text-sm">
                   Your wallet has {balance.toFixed(3)} devnet SOL. Get free devnet SOL at{" "}
                   <a className="underline" href="https://faucet.solana.com" target="_blank" rel="noreferrer">faucet.solana.com</a>, and set Phantom to devnet.
                 </p>
               )}
-              {error && <p className="mt-4 rounded-xl border border-[rgba(229,72,77,0.5)] p-3 text-sm text-[#ffb3b5]">{error}</p>}
-              <button className="btn btn-gold mt-6 w-full" disabled={busy} onClick={send}>
+              {error && <p className="mt-4 rounded-xl border border-[rgba(255,58,51,0.35)] bg-[#fff6f5] p-3 text-sm text-[#b3201b]">{error}</p>}
+              <button className="btn btn-gecko mt-6 w-full" disabled={busy} onClick={send}>
                 {!wallet.publicKey ? "Connect wallet to send" : busy ? "Wrapping…" : "Wrap and send"}
               </button>
               <p className="mt-3 text-xs text-[var(--color-dim)]">
@@ -302,7 +302,7 @@ export default function SendPage() {
                 Back
               </button>
               {step < 4 && (
-                <button className="btn btn-gold" disabled={!canNext} onClick={() => setStep((s) => s + 1)}>
+                <button className="btn btn-gecko" disabled={!canNext} onClick={() => setStep((s) => s + 1)}>
                   Next
                 </button>
               )}
@@ -348,10 +348,10 @@ function Done({ done, currency }: { done: { link: string; signature: string; sum
       <p className="mt-4 text-sm text-[var(--color-mute)]">
         Send this link privately. Whoever holds it can open the gift. It is saved in My gifts on this browser too.
       </p>
-      <div className="mt-3 break-all rounded-2xl border border-[var(--color-line)] bg-black/30 p-3 font-mono text-xs">{done.link}</div>
+      <div className="mt-3 break-all rounded-2xl border border-[var(--color-line)] bg-white p-3 font-mono text-xs">{done.link}</div>
       <div className="mt-4 flex flex-wrap gap-2">
         <button
-          className="btn btn-gold"
+          className="btn btn-gecko"
           onClick={() => {
             navigator.clipboard.writeText(done.link);
             setCopied(true);

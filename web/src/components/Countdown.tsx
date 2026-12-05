@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { countdownParts } from "@/lib/format";
 
-export default function Countdown({ to, onDone }: { to: number; onDone?: () => void }) {
+export default function Countdown({ to, onDone, dark = false }: { to: number; onDone?: () => void; dark?: boolean }) {
   const [now, setNow] = useState(() => Math.floor(Date.now() / 1000));
   useEffect(() => {
     const id = setInterval(() => setNow(Math.floor(Date.now() / 1000)), 1000);
@@ -23,9 +23,9 @@ export default function Countdown({ to, onDone }: { to: number; onDone?: () => v
   return (
     <div className="flex justify-center gap-2 sm:gap-3" aria-live="polite">
       {cells.map(([label, v]) => (
-        <div key={label} className="glass w-[68px] px-2 py-3 text-center sm:w-[78px]">
-          <div className="text-2xl font-bold tabular-nums sm:text-3xl">{String(v).padStart(2, "0")}</div>
-          <div className="text-[11px] text-[var(--color-mute)]">{label}</div>
+        <div key={label} className={`w-[68px] rounded-2xl px-2 py-3 text-center sm:w-[78px] ${dark ? "border border-white/12 bg-white/[0.06]" : "glass"}`}>
+          <div className="mono text-2xl font-semibold tabular-nums sm:text-3xl">{String(v).padStart(2, "0")}</div>
+          <div className={`mono text-[11px] ${dark ? "text-white/55" : "text-[var(--color-mute)]"}`}>{label}</div>
         </div>
       ))}
     </div>

@@ -34,7 +34,7 @@ export default function MyGifts() {
           <h1 className="text-3xl font-bold tracking-tight md:text-4xl">My gifts</h1>
           <p className="mt-1 text-sm text-[var(--color-mute)]">Gifts sent from this browser, with their links. Status comes from the escrow program on devnet.</p>
         </div>
-        <Link href="/send" className="btn btn-gold">Wrap another</Link>
+        <Link href="/send" className="btn btn-gecko">Wrap another</Link>
       </div>
 
       {sent.length === 0 && onChainOnly.length === 0 && (

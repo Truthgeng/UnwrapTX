@@ -46,17 +46,14 @@ export default function TokenCheck({ onResult, selected }: { onResult: (r: Safet
       </div>
       {error && <p className="mt-3 text-sm text-[var(--color-down)]">{error}</p>}
       {report && (
-        <div className={`mt-4 rounded-2xl border p-4 ${report.verdict === "blocked" ? "border-[rgba(229,72,77,0.5)]" : selected ? "border-[rgba(233,185,73,0.75)] bg-[rgba(233,185,73,0.07)]" : "border-[var(--color-line)]"}`}>
+        <div className={`mt-4 rounded-2xl border p-4 ${report.verdict === "blocked" ? "border-[rgba(255,58,51,0.35)] bg-[#fff6f5]" : selected ? "border-[var(--color-gecko)] bg-[var(--color-gecko-tint)]" : "border-[var(--color-line)] bg-white"}`}>
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               {report.image && <img src={report.image} alt="" className="h-7 w-7 rounded-full" />}
               <span className="font-semibold">{report.name}</span>
               <span className="chip">{report.symbol}</span>
             </div>
-            <span
-              className="chip"
-              style={report.verdict === "blocked" ? { color: "#ffb3b5", borderColor: "rgba(229,72,77,0.5)" } : { color: "var(--color-gold-2)", borderColor: "rgba(233,185,73,0.5)" }}
-            >
+            <span className={`chip ${report.verdict === "blocked" ? "chip-block" : "chip-risk"}`}>
               {report.verdict === "blocked" ? "Blocked" : "High risk"}
             </span>
           </div>

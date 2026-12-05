@@ -107,7 +107,7 @@ export default function GiftPage() {
     return (
       <Shell>
         <div className="glass grid place-items-center p-16">
-          <div className="h-10 w-10 animate-spin rounded-full border-2 border-white/20 border-t-[var(--color-gold)]" />
+          <div className="h-10 w-10 animate-spin rounded-full border-2 border-[var(--color-grid)] border-t-[var(--color-gecko)]" />
         </div>
       </Shell>
     );
@@ -117,13 +117,21 @@ export default function GiftPage() {
   if (!story.open) {
     return (
       <Shell>
-        <div className="glass p-8 text-center md:p-12">
-          <p className="text-sm text-[var(--color-mute)]">{theme.greeting}</p>
-          <h1 className="mt-1 text-3xl font-bold tracking-tight md:text-4xl">{details!.f} sent you a gift</h1>
-          <div className="my-8"><GiftBox theme={details!.t} size={210} /></div>
-          <p className="mb-4 text-[var(--color-mute)]">It opens {new Date(story.unlockTs * 1000).toLocaleString("en-GB", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}</p>
-          <Countdown to={story.unlockTs} onDone={() => setTimeout(() => load(false), 1500)} />
-          <p className="mt-6 text-xs text-[var(--color-dim)]">What&apos;s inside stays a surprise until then. It is locked on Solana; nobody can take it out early.</p>
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+          <div className="glass flex flex-col items-center justify-center p-8 text-center md:p-10">
+            <p className="mono text-sm text-[var(--color-mute)]">{theme.greeting}</p>
+            <h1 className="mt-1 text-3xl font-black tracking-[-0.03em] md:text-4xl">{details!.f} sent you a gift</h1>
+            <div className="mt-8"><GiftBox theme={details!.t} size={210} /></div>
+          </div>
+          <div className="chain flex flex-col items-center justify-center p-8 text-center md:p-10">
+            <span className="chip chip-sol mono !bg-white/10">Locked on Solana</span>
+            <p className="mt-5 text-white/70">It opens</p>
+            <p className="sol-text mt-1 text-2xl font-black tracking-tight md:text-3xl">
+              {new Date(story.unlockTs * 1000).toLocaleString("en-GB", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}
+            </p>
+            <div className="mt-6"><Countdown dark to={story.unlockTs} onDone={() => setTimeout(() => load(false), 1500)} /></div>
+            <p className="mt-6 max-w-sm text-xs text-white/50">What&apos;s inside stays a surprise until then. An escrow program holds it; nobody can take it out early, not even the sender.</p>
+          </div>
         </div>
       </Shell>
     );
@@ -135,9 +143,9 @@ export default function GiftPage() {
       <Shell>
         <div className="glass p-8 text-center md:p-12">
           <p className="text-sm text-[var(--color-mute)]">{theme.greeting}</p>
-          <h1 className="mt-1 text-3xl font-bold tracking-tight md:text-4xl">Your gift from {details!.f} is ready</h1>
+          <h1 className="mt-1 text-3xl font-black tracking-[-0.03em] md:text-4xl">Your gift from {details!.f} is ready</h1>
           <div className="my-8"><GiftBox open={opening} theme={details!.t} size={230} /></div>
-          <button className="btn btn-gold !px-8 !py-4 text-base" onClick={unwrap} disabled={opening}>
+          <button className="btn btn-gecko !px-8 !py-4 text-base" onClick={unwrap} disabled={opening}>
             {opening ? "Unwrapping…" : "Unwrap it"}
           </button>
         </div>
@@ -149,7 +157,7 @@ export default function GiftPage() {
     return (
       <Shell>
         <div className="glass grid place-items-center p-16">
-          <div className="h-10 w-10 animate-spin rounded-full border-2 border-white/20 border-t-[var(--color-gold)]" />
+          <div className="h-10 w-10 animate-spin rounded-full border-2 border-[var(--color-grid)] border-t-[var(--color-gecko)]" />
         </div>
       </Shell>
     );
@@ -165,23 +173,23 @@ export default function GiftPage() {
         <div className="glass p-6 md:p-8">
           <p className="text-sm text-[var(--color-mute)]">{theme.greeting} from {details!.f}</p>
           <div className="mt-2 flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-bold tracking-tight md:text-3xl">{story.asset!.name}</h1>
+            <h1 className="text-2xl font-black tracking-[-0.03em] md:text-3xl">{story.asset!.name}</h1>
             <span className="chip">{story.asset!.symbol}</span>
-            {isToken && <span className="chip" style={{ color: "var(--color-gold-2)", borderColor: "rgba(233,185,73,0.5)" }}>High risk</span>}
+            {isToken && <span className="chip chip-risk">High risk</span>}
           </div>
-          {details!.n && <blockquote className="mt-5 border-l-2 border-[var(--color-gold)] pl-4 text-lg leading-relaxed">{details!.n}</blockquote>}
+          {details!.n && <blockquote className="mt-5 border-l-2 border-[var(--color-gecko)] pl-4 text-lg leading-relaxed">{details!.n}</blockquote>}
 
           <div className="mt-7 grid grid-cols-2 gap-4">
             <div>
               <div className="text-xs text-[var(--color-mute)]">Worth today</div>
-              <div className="text-3xl font-extrabold tabular-nums md:text-4xl">{money(story.valueNow, cur)}</div>
+              <div className="mono text-3xl font-semibold tabular-nums tracking-tight md:text-4xl">{money(story.valueNow, cur)}</div>
               <div className="mt-1 text-sm font-semibold" style={{ color: up ? "var(--color-up)" : "var(--color-down)" }}>
                 {pct(story.change!)} since it was sent
               </div>
             </div>
             <div>
               <div className="text-xs text-[var(--color-mute)]">When {details!.f} sent it</div>
-              <div className="text-2xl font-bold tabular-nums text-[var(--color-mute)]">{money(story.valueAtSend!, cur)}</div>
+              <div className="mono text-2xl font-semibold tabular-nums text-[var(--color-mute)]">{money(story.valueAtSend!, cur)}</div>
               <div className="mt-1 text-sm text-[var(--color-mute)]">{dateLabel(story.createdTs)}</div>
             </div>
           </div>
@@ -280,7 +288,7 @@ function ClaimPanel({ story, linkKey, onClaimed }: { story: Story; linkKey: Keyp
           <input className="field font-mono text-xs" placeholder="Your Solana wallet address" value={addr} onChange={(e) => setAddr(e.target.value)} />
           {!publicKey && <button className="text-xs underline text-[var(--color-mute)]" onClick={() => setVisible(true)}>Or connect a wallet to fill it in</button>}
           {error && <p className="text-sm text-[var(--color-down)]">{error}</p>}
-          <button className="btn btn-gold w-full" disabled={busy || addr.trim().length < 32} onClick={claim}>
+          <button className="btn btn-gecko w-full" disabled={busy || addr.trim().length < 32} onClick={claim}>
             {busy ? "Claiming…" : "Claim my gift"}
           </button>
         </div>

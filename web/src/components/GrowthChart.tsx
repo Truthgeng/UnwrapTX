@@ -53,20 +53,20 @@ export default function GrowthChart({ series, currency, sentTs }: { series: [num
         <path d={geo.d} fill="none" stroke={color} strokeWidth="2" pathLength={1} className="draw" />
         {sentTs >= geo.t0 && (
           <g>
-            <line x1={geo.X(sentTs)} x2={geo.X(sentTs)} y1={pad.t} y2={H - pad.b} stroke="rgba(244,241,234,0.25)" strokeDasharray="3 4" />
+            <line x1={geo.X(sentTs)} x2={geo.X(sentTs)} y1={pad.t} y2={H - pad.b} stroke="rgba(2,8,23,0.25)" strokeDasharray="3 4" />
           </g>
         )}
-        <text x={pad.l} y={H - 6} fill="rgba(244,241,234,0.45)" fontSize="11">{day(geo.t0)}</text>
-        <text x={W - pad.r} y={H - 6} fill="rgba(244,241,234,0.45)" fontSize="11" textAnchor="end">{day(geo.t1)}</text>
+        <text x={pad.l} y={H - 6} fill="#64748b" fontSize="11" fontFamily="JetBrains Mono, monospace">{day(geo.t0)}</text>
+        <text x={W - pad.r} y={H - 6} fill="#64748b" fontSize="11" textAnchor="end" fontFamily="JetBrains Mono, monospace">{day(geo.t1)}</text>
         {hp && (
           <g>
-            <line x1={geo.X(hp[0])} x2={geo.X(hp[0])} y1={pad.t} y2={H - pad.b} stroke="rgba(244,241,234,0.3)" />
+            <line x1={geo.X(hp[0])} x2={geo.X(hp[0])} y1={pad.t} y2={H - pad.b} stroke="rgba(2,8,23,0.3)" />
             <circle cx={geo.X(hp[0])} cy={geo.Y(hp[1])} r="4" fill={color} />
           </g>
         )}
       </svg>
       {hp && (
-        <div className="pointer-events-none absolute right-2 top-0 rounded-lg bg-black/60 px-2 py-1 text-xs">
+        <div className="mono pointer-events-none absolute right-2 top-0 rounded-lg bg-[var(--color-sol-night)] px-2 py-1 text-xs text-white">
           {day(hp[0])}: <b>{money(hp[1], currency)}</b>
         </div>
       )}

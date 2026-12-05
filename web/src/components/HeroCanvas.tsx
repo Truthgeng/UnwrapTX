@@ -50,7 +50,7 @@ export default function HeroCanvas() {
       const Y = (val: number) => bottom - ((val - lo) / (hi - lo)) * (bottom - top);
 
       // Baseline grid.
-      ctx.strokeStyle = "rgba(255,255,255,0.06)";
+      ctx.strokeStyle = "rgba(255,255,255,0.07)";
       ctx.lineWidth = 1;
       for (let g = 0; g < 4; g++) {
         const y = top + (g * (bottom - top)) / 3;
@@ -60,8 +60,8 @@ export default function HeroCanvas() {
       // Value line, drawn up to progress.
       const n = Math.max(2, Math.floor(p * (pts.length - 1)) + 1);
       const grad = ctx.createLinearGradient(padL, 0, w - padR, 0);
-      grad.addColorStop(0, "rgba(233,185,73,0.25)");
-      grad.addColorStop(1, "#f6d98b");
+      grad.addColorStop(0, "rgba(75,204,0,0.35)");
+      grad.addColorStop(1, "#a6ef5f");
       ctx.beginPath();
       for (let i = 0; i < n; i++) (i ? ctx.lineTo : ctx.moveTo).call(ctx, X(i), Y(pts[i]));
       ctx.strokeStyle = grad;
@@ -70,19 +70,22 @@ export default function HeroCanvas() {
       // Soft fill under the line.
       ctx.lineTo(X(n - 1), bottom); ctx.lineTo(X(0), bottom); ctx.closePath();
       const fill = ctx.createLinearGradient(0, top, 0, bottom);
-      fill.addColorStop(0, "rgba(233,185,73,0.16)");
-      fill.addColorStop(1, "rgba(233,185,73,0)");
+      fill.addColorStop(0, "rgba(75,204,0,0.22)");
+      fill.addColorStop(1, "rgba(75,204,0,0)");
       ctx.fillStyle = fill;
       ctx.fill();
 
       // Open-day marker at the end of the line.
       const ox = X(pts.length - 1);
       ctx.setLineDash([4, 5]);
-      ctx.strokeStyle = "rgba(212,64,90,0.55)";
+      const lock = ctx.createLinearGradient(0, top - 8, 0, bottom);
+      lock.addColorStop(0, "#ca9ff5");
+      lock.addColorStop(1, "#55e9ab");
+      ctx.strokeStyle = lock;
       ctx.beginPath(); ctx.moveTo(ox, top - 8); ctx.lineTo(ox, bottom); ctx.stroke();
       ctx.setLineDash([]);
-      ctx.font = "500 11px Inter, system-ui, sans-serif";
-      ctx.fillStyle = "rgba(244,241,234,0.55)";
+      ctx.font = "500 11px 'JetBrains Mono', ui-monospace, monospace";
+      ctx.fillStyle = "rgba(255,255,255,0.6)";
       ctx.textAlign = "right";
       ctx.fillText("Opens 25 Dec", ox - 8, top - 2);
       ctx.textAlign = "left";
@@ -90,7 +93,7 @@ export default function HeroCanvas() {
 
       // The traveling head.
       const hx = X(n - 1), hy = Y(pts[n - 1]);
-      ctx.beginPath(); ctx.arc(hx, hy, 4, 0, Math.PI * 2); ctx.fillStyle = "#f6d98b"; ctx.fill();
+      ctx.beginPath(); ctx.arc(hx, hy, 4, 0, Math.PI * 2); ctx.fillStyle = "#a6ef5f"; ctx.fill();
 
       // The gift box on the left: lid lifts once the line reaches the open day.
       const opened = p >= 1;
@@ -98,12 +101,12 @@ export default function HeroCanvas() {
       const bw = narrow ? 76 : 92, bh = narrow ? 58 : 70;
       const bx = narrow ? 16 : Math.max(14, padL * 0.5 - 46), by = bottom - bh - 22;
       // Box body.
-      ctx.fillStyle = "rgba(255,255,255,0.05)";
-      ctx.strokeStyle = "rgba(255,255,255,0.18)";
+      ctx.fillStyle = "rgba(255,255,255,0.06)";
+      ctx.strokeStyle = "rgba(255,255,255,0.22)";
       ctx.lineWidth = 1.2;
       roundRect(ctx, bx, by + 18, bw, bh, 10); ctx.fill(); ctx.stroke();
       // Ribbon on the body.
-      ctx.fillStyle = `rgba(212,64,90,${0.85 - openT * 0.55})`;
+      ctx.fillStyle = `rgba(255,58,51,${0.9 - openT * 0.55})`;
       ctx.fillRect(bx + bw / 2 - 5, by + 18, 10, bh);
       // Lid.
       ctx.save();
@@ -112,11 +115,11 @@ export default function HeroCanvas() {
       ctx.translate(0, -26 * openT);
       ctx.fillStyle = "rgba(255,255,255,0.08)";
       roundRect(ctx, -bw / 2 - 5, -16, bw + 10, 18, 7); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = `rgba(212,64,90,${0.9 - openT * 0.5})`;
+      ctx.fillStyle = `rgba(255,58,51,${0.95 - openT * 0.5})`;
       ctx.fillRect(-5, -16, 10, 18);
       // Bow loops.
       if (openT < 1) {
-        ctx.strokeStyle = `rgba(212,64,90,${0.9 * (1 - openT)})`;
+        ctx.strokeStyle = `rgba(255,58,51,${0.95 * (1 - openT)})`;
         ctx.lineWidth = 2.4;
         ctx.beginPath(); ctx.ellipse(-12, -22, 11, 6, -0.4, 0, Math.PI * 2); ctx.stroke();
         ctx.beginPath(); ctx.ellipse(12, -22, 11, 6, 0.4, 0, Math.PI * 2); ctx.stroke();
@@ -126,16 +129,16 @@ export default function HeroCanvas() {
       // Value readout.
       ctx.textAlign = "left";
       ctx.font = "600 12px Inter, system-ui, sans-serif";
-      ctx.fillStyle = "rgba(244,241,234,0.55)";
+      ctx.fillStyle = "rgba(255,255,255,0.6)";
       const ty = narrow ? 22 : by - 38;
       ctx.fillText(opened ? "Opened: worth today" : "Locked: value moves with gold", bx, ty);
       ctx.font = "700 22px Inter, system-ui, sans-serif";
-      ctx.fillStyle = opened ? "#f6d98b" : "rgba(244,241,234,0.9)";
+      ctx.fillStyle = opened ? "#a6ef5f" : "#ffffff";
       ctx.fillText(fmt(opened ? end : pts[n - 1]), bx, ty + 24);
       if (opened) {
         const ch = end / pts[0] - 1;
         ctx.font = "600 12px Inter, system-ui, sans-serif";
-        ctx.fillStyle = ch >= 0 ? "#3fbf7f" : "#e5484d";
+        ctx.fillStyle = ch >= 0 ? "#4bcc00" : "#ff3a33";
         ctx.fillText(`${ch >= 0 ? "+" : ""}${(ch * 100).toFixed(1)}% since it was sent`, bx, ty + 40);
       }
 

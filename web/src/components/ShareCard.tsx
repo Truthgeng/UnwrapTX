@@ -16,31 +16,31 @@ export default function ShareCard({ from, assetName, change, valueNow, theme }: 
     c.width = W;
     c.height = H;
     const ctx = c.getContext("2d")!;
-    ctx.fillStyle = "#0a0a0b";
+    ctx.fillStyle = "#0d0c11";
     ctx.fillRect(0, 0, W, H);
     const g1 = ctx.createRadialGradient(260, 140, 0, 260, 140, 520);
-    g1.addColorStop(0, "rgba(233,185,73,0.35)");
-    g1.addColorStop(1, "rgba(233,185,73,0)");
+    g1.addColorStop(0, "rgba(75,204,0,0.38)");
+    g1.addColorStop(1, "rgba(75,204,0,0)");
     ctx.fillStyle = g1;
     ctx.fillRect(0, 0, W, H);
     const g2 = ctx.createRadialGradient(1000, 520, 0, 1000, 520, 480);
-    g2.addColorStop(0, "rgba(212,64,90,0.28)");
-    g2.addColorStop(1, "rgba(212,64,90,0)");
+    g2.addColorStop(0, "rgba(202,159,245,0.36)");
+    g2.addColorStop(1, "rgba(202,159,245,0)");
     ctx.fillStyle = g2;
     ctx.fillRect(0, 0, W, H);
 
-    ctx.fillStyle = "rgba(244,241,234,0.6)";
-    ctx.font = "600 30px Inter, system-ui, sans-serif";
+    ctx.fillStyle = "rgba(255,255,255,0.65)";
+    ctx.font = "500 28px 'JetBrains Mono', ui-monospace, monospace";
     ctx.fillText(`From ${from} · ${assetName}`, 80, 130);
-    ctx.fillStyle = "#f4f1ea";
+    ctx.fillStyle = "#ffffff";
     ctx.font = "800 76px Inter, system-ui, sans-serif";
     wrap(ctx, headline, 80, 240, 1000, 86);
-    ctx.fillStyle = "#f6d98b";
+    ctx.fillStyle = "#a6ef5f";
     ctx.font = "800 64px Inter, system-ui, sans-serif";
     ctx.fillText(`Worth ${valueNow} today`, 80, 460);
-    ctx.fillStyle = "rgba(244,241,234,0.5)";
-    ctx.font = "500 26px Inter, system-ui, sans-serif";
-    ctx.fillText("Unwrap · gifts that grow · prices by CoinGecko", 80, 560);
+    ctx.fillStyle = "rgba(255,255,255,0.55)";
+    ctx.font = "500 24px 'JetBrains Mono', ui-monospace, monospace";
+    ctx.fillText("Unwrap · locked on Solana · data by CoinGecko", 80, 560);
     setUrl(c.toDataURL("image/png"));
   }, [from, assetName, headline, valueNow]);
 
@@ -64,7 +64,7 @@ export default function ShareCard({ from, assetName, change, valueNow, theme }: 
       <h2 className="font-semibold">Share it</h2>
       <canvas ref={ref} className="mt-3 w-full rounded-xl border border-[var(--color-line)]" />
       <div className="mt-3 flex flex-wrap gap-2">
-        <button className="btn btn-gold !py-2 text-sm" onClick={share}>Share image</button>
+        <button className="btn btn-gecko !py-2 text-sm" onClick={share}>Share image</button>
         <a
           className="btn btn-ghost !py-2 text-sm"
           target="_blank"

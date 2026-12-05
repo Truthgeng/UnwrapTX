@@ -16,11 +16,11 @@ export default function Nav() {
             <span>Unwrap</span>
           </Link>
           <nav className="flex flex-nowrap items-center gap-1 md:gap-2">
-            <span className="chip hidden !border-[rgba(233,185,73,0.35)] !text-[var(--color-gold-2)] lg:inline-flex">Devnet demo</span>
-            <Link href="/gifts" className="hidden whitespace-nowrap rounded-full px-3 py-2 text-sm text-[var(--color-mute)] hover:text-white sm:inline">
+            <span className="chip chip-sol mono hidden lg:inline-flex">Solana devnet</span>
+            <Link href="/gifts" className="hidden whitespace-nowrap rounded-full px-3 py-2 text-sm text-[var(--color-mute)] hover:text-[var(--color-ink)] sm:inline">
               My gifts
             </Link>
-            <Link href="/send" className="btn btn-gold !px-4 !py-2 text-sm">
+            <Link href="/send" className="btn btn-gecko !px-4 !py-2 text-sm">
               Send a gift
             </Link>
             <WalletButton compact />

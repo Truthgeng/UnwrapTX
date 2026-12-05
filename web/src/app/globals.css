@@ -1,25 +1,40 @@
 @import "tailwindcss";
 
-/* Unwrap palette: Truth's own product, chosen for the launch (no outside brand).
-   Near-black ground, warm gold accent, berry red for the Christmas theme. */
+/* Unwrap on the Long Tail look. Sources:
+   - Page, grid and prize yellow: sampled from the Long Tail hackathon page
+     (#FBF9F7 ground, #F0EDEA 60px grid, #FAD84B prize card, #020817 ink,
+     JetBrains Mono labels).
+   - Coingecko (coingecko.com): green #4BCC00, deep green #19412D for text on
+     green, lime tints #E8FCC9 / #A6EF5F, up green #00A83E, red #FF3A33, Inter.
+   - Solana (solana.com): #0D0C11 near-black, lavender #CA9FF5, mint #55E9AB.
+     Used for everything that happens on chain: the lock, escrow, devnet tag.
+   Unwrap keeps its own name and mark; brand logos are not used as ours. */
 @theme {
-  --color-ink: #0a0a0b;
-  --color-ink-2: #121214;
-  --color-paper: #f4f1ea;
-  --color-mute: #a39e93;
-  --color-dim: #6d6961;
-  --color-gold: #e9b949;
-  --color-gold-2: #f6d98b;
-  --color-berry: #d4405a;
-  --color-up: #3fbf7f;
-  --color-down: #e5484d;
-  --color-line: rgba(255, 255, 255, 0.09);
+  --color-page: #fbf9f7;
+  --color-grid: #f0edea;
+  --color-card: #ffffff;
+  --color-ink: #020817;
+  --color-mute: #64748b;
+  --color-dim: #94a3b8;
+  --color-line: rgba(2, 8, 23, 0.09);
+  --color-gecko: #4bcc00;
+  --color-gecko-deep: #19412d;
+  --color-gecko-tint: #e8fcc9;
+  --color-gecko-lime: #a6ef5f;
+  --color-sol-night: #0d0c11;
+  --color-sol-lav: #ca9ff5;
+  --color-sol-mint: #55e9ab;
+  --color-prize: #fad84b;
+  --color-ribbon: #ff3a33;
+  --color-up: #00a83e;
+  --color-down: #ff3a33;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html {
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--color-page);
+  color: var(--color-ink);
   scroll-behavior: smooth;
 }
 body {
@@ -28,88 +43,129 @@ body {
   min-height: 100dvh;
 }
 
-/* Slow ambient glow and grain behind every page. */
+/* The Long Tail grid, plus one slow glow in the two brand colours. */
 .ambient {
   position: fixed;
-  inset: -20%;
-  z-index: -2;
-  background:
-    radial-gradient(40% 35% at 20% 15%, rgba(233, 185, 73, 0.16), transparent 70%),
-    radial-gradient(35% 30% at 85% 30%, rgba(212, 64, 90, 0.14), transparent 70%),
-    radial-gradient(45% 40% at 50% 100%, rgba(233, 185, 73, 0.08), transparent 70%);
-  filter: blur(40px);
-  animation: drift 28s ease-in-out infinite alternate;
-}
-.grain {
-  position: fixed;
   inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  z-index: -2;
+  background-color: var(--color-page);
+  background-image:
+    linear-gradient(var(--color-grid) 2px, transparent 2px),
+    linear-gradient(90deg, var(--color-grid) 2px, transparent 2px);
+  background-size: 60px 60px;
+  background-position: -1px -1px;
 }
+.ambient::after {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  background:
+    radial-gradient(30% 28% at 18% 22%, rgba(166, 239, 95, 0.28), transparent 70%),
+    radial-gradient(28% 26% at 82% 30%, rgba(202, 159, 245, 0.26), transparent 70%),
+    radial-gradient(30% 26% at 60% 95%, rgba(85, 233, 171, 0.16), transparent 70%);
+  filter: blur(30px);
+  animation: drift 30s ease-in-out infinite alternate;
+}
+.grain { display: none; }
 @keyframes drift {
-  from { transform: translate3d(-2%, -1%, 0) scale(1); }
-  to { transform: translate3d(2%, 2%, 0) scale(1.06); }
+  from { transform: translate3d(-1.5%, -1%, 0); }
+  to { transform: translate3d(1.5%, 1.5%, 0); }
 }
 
 /* Component classes sit in the components layer so Tailwind utilities like `hidden` still win. */
 @layer components {
-.glass {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.025));
-  border: 1px solid var(--color-line);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border-radius: 22px;
-}
+  .glass {
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid var(--color-line);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-radius: 22px;
+    box-shadow: 0 1px 0 rgba(2, 8, 23, 0.03), 0 12px 32px -18px rgba(2, 8, 23, 0.18);
+  }
+  /* The on-chain panel: Solana night with the lavender to mint edge. */
+  .chain {
+    background: var(--color-sol-night);
+    color: #fff;
+    border-radius: 22px;
+    position: relative;
+    isolation: isolate;
+  }
+  .chain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, var(--color-sol-lav), var(--color-sol-mint));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .sol-text {
+    background: linear-gradient(90deg, var(--color-sol-lav), var(--color-sol-mint));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .mono { font-family: var(--font-mono); letter-spacing: 0; }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  white-space: nowrap;
-  flex: none;
-  border-radius: 999px;
-  padding: 0.8rem 1.35rem;
-  font-weight: 600;
-  font-size: 0.95rem;
-  transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease;
-}
-.btn:active { transform: scale(0.98); }
-.btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.btn-gold { background: linear-gradient(180deg, var(--color-gold-2), var(--color-gold)); color: #1a1406; }
-.btn-gold:hover:not(:disabled) { filter: brightness(1.06); }
-.btn-ghost { border: 1px solid var(--color-line); background: rgba(255, 255, 255, 0.03); color: var(--color-paper); }
-.btn-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.07); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    flex: none;
+    border-radius: 999px;
+    padding: 0.8rem 1.35rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-gecko { background: var(--color-gecko); color: var(--color-gecko-deep); box-shadow: inset 0 -2px 0 rgba(25, 65, 45, 0.18); }
+  .btn-gecko:hover:not(:disabled) { background: #57d80a; }
+  .btn-ghost { border: 1px solid var(--color-line); background: #fff; color: var(--color-ink); }
+  .btn-ghost:hover:not(:disabled) { background: #f4f2ef; }
+  .btn-night { background: var(--color-sol-night); color: #fff; }
+  .btn-night:hover:not(:disabled) { background: #1c1a24; }
 
-.field {
-  width: 100%;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid var(--color-line);
-  border-radius: 14px;
-  padding: 0.85rem 1rem;
-  color: var(--color-paper);
-  outline: none;
-  transition: border-color 0.2s ease;
-}
-.field:focus { border-color: rgba(233, 185, 73, 0.6); }
+  .field {
+    width: 100%;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+    padding: 0.85rem 1rem;
+    color: var(--color-ink);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .field:focus { border-color: var(--color-gecko); box-shadow: 0 0 0 3px rgba(75, 204, 0, 0.18); }
 
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  border-radius: 999px;
-  border: 1px solid var(--color-line);
-  padding: 0.3rem 0.7rem;
-  font-size: 0.78rem;
-  color: var(--color-mute);
-  white-space: nowrap;
-}
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.78rem;
+    color: var(--color-mute);
+    white-space: nowrap;
+  }
+  .chip-sol { background: var(--color-sol-night); color: #fff; border-color: transparent; }
+  .chip-sol::before { content: ""; width: 7px; height: 7px; border-radius: 99px; background: linear-gradient(135deg, var(--color-sol-lav), var(--color-sol-mint)); }
+  .chip-gecko { background: var(--color-gecko-tint); color: var(--color-gecko-deep); border-color: transparent; }
+  .chip-risk { background: #fff4d1; color: #7a5a00; border-color: rgba(250, 216, 75, 0.9); }
+  .chip-block { background: #ffe9e8; color: #b3201b; border-color: rgba(255, 58, 51, 0.35); }
 
-.select-card { transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease; }
-.select-card[data-on="true"] { border-color: rgba(233, 185, 73, 0.75); background: rgba(233, 185, 73, 0.07); }
+  .select-card { transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
+  .select-card[data-on="true"] { border-color: var(--color-gecko); background: var(--color-gecko-tint); box-shadow: 0 0 0 3px rgba(75, 204, 0, 0.14); color: var(--color-gecko-deep); }
 
+  .prize { background: var(--color-prize); color: var(--color-ink); border-radius: 22px; }
 }
 
 /* Reveal motions answer actions only. */
@@ -118,9 +174,7 @@ body {
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s cubic-bezier(0.3, 0.6, 0.2, 1) forwards; }
 
-/* Wallet modal, matched to the palette. */
-.wallet-adapter-modal-wrapper { background: #141416 !important; border: 1px solid var(--color-line); border-radius: 22px !important; }
-.wallet-adapter-button-trigger { background: transparent !important; }
+.wallet-adapter-modal-wrapper { border-radius: 22px !important; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

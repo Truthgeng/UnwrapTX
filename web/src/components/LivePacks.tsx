@@ -42,7 +42,7 @@ export default function LivePacks() {
       {error && <p className="text-sm text-[var(--color-down)]">{error}</p>}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {(data?.packs ?? Array.from({ length: 6 }, () => null)).map((p, i) => (
-          <div key={p?.key ?? i} className="rounded-2xl border border-[var(--color-line)] bg-black/20 p-4">
+          <div key={p?.key ?? i} className="rounded-2xl border border-[var(--color-line)] bg-white p-4">
             {p ? (
               <>
                 <div className="flex items-center justify-between">
@@ -53,7 +53,7 @@ export default function LivePacks() {
                 <div className="mt-1 text-xs text-[var(--color-mute)]">{p.line}</div>
               </>
             ) : (
-              <div className="h-[86px] animate-pulse rounded-xl bg-white/5" />
+              <div className="h-[86px] animate-pulse rounded-xl bg-[var(--color-grid)]" />
             )}
           </div>
         ))}
