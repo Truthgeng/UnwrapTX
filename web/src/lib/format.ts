@@ -18,6 +18,7 @@ export function tokenAmount(value: number) {
 }
 
 export function pct(value: number) {
+  if (Math.abs(value) < 0.00005) value = 0; // no "-0.00%"
   const s = (value * 100).toFixed(Math.abs(value) < 0.1 ? 2 : 1);
   return `${value >= 0 ? "+" : ""}${s}%`;
 }

@@ -186,7 +186,7 @@ export default function GiftPage() {
   }
 
   const cur = story.currency!;
-  const up = (story.change ?? 0) >= 0;
+  const up = (story.change ?? 0) > -0.00005;
   const isToken = story.asset!.ref.startsWith("token:");
 
   return (

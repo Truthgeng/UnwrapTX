@@ -56,8 +56,13 @@ async function moveTo(p, x, y, steps = 22) {
   }
   mouseAt.set(p, { x, y });
 }
+async function ensureVisible(p, loc) {
+  const vh = p.viewportSize().height;
+  const r = await loc.evaluate((el) => { const b = el.getBoundingClientRect(); return { top: b.top, bottom: b.bottom, abs: b.top + scrollY }; });
+  if (r.top < 90 || r.bottom > vh - 30) await smoothScroll(p, Math.max(0, r.abs - vh * 0.4), 700);
+}
 async function click(p, loc, pause = 250) {
-  await loc.scrollIntoViewIfNeeded();
+  await ensureVisible(p, loc);
   const b = await loc.boundingBox();
   await moveTo(p, b.x + b.width / 2, b.y + b.height / 2);
   await sleep(pause);
@@ -151,7 +156,7 @@ try {
   let xmasLink = "";
   await film(d, "02-send", DESK, async () => {
     await sleep(1200);
-    await click(d, d.getByText("Digital gold").first());
+    await click(d, d.getByRole("button", { name: /Digital gold/ }));
     await sleep(900);
     await click(d, d.getByRole("button", { name: "Next" }));
     await sleep(700);

@@ -115,7 +115,15 @@ export default function Dashboard() {
     setTimeout(() => setCopied(null), 1500);
   }
 
-  const t = board?.totals;
+  // For gifts sent from this browser we know the exact amount typed at send.
+  const exactAtSend = (g: Row) => {
+    const l = localByGift.get(g.gift);
+    return l && l.details.c === (board?.currency ?? currency) ? l.details.v : g.valueAtSend;
+  };
+  const sentRows = (board?.sent ?? []).map((g) => ({ ...g, valueAtSend: exactAtSend(g) }));
+  const t = board?.totals
+    ? { ...board.totals, sentValueAtSend: sentRows.reduce((a, g) => a + (g.valueAtSend ?? 0), 0) }
+    : undefined;
   const cur = board?.currency ?? currency;
 
   return (
@@ -195,7 +203,7 @@ export default function Dashboard() {
 
       {tab === "sent" && (
         <div className="mt-4 space-y-3">
-          {(board?.sent ?? []).map((g) => {
+          {sentRows.map((g) => {
             const l = localByGift.get(g.gift);
             const canReclaim = g.status === "locked" && now >= g.unlockTs + RECLAIM_DELAY;
             return (
