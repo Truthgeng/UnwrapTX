@@ -1,0 +1,36 @@
+name: Capture demo footage
+# Films the live site for the demo video and README screenshots.
+# Runs on demand; results go to the capture-output branch.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["capture/trigger.txt"]
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install Playwright
+        working-directory: capture
+        run: |
+          npm init -y >/dev/null
+          npm i playwright@1 --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y ffmpeg >/dev/null || true
+      - name: Film
+        working-directory: capture
+        run: node record.mjs ../out
+      - name: Publish to capture-output branch
+        run: |
+          cd out
+          git init -q -b capture-output
+          git config user.name "capture-bot"
+          git config user.email "capture-bot@users.noreply.github.com"
+          git add -A
+          git commit -qm "Demo footage $(date -u +%FT%TZ)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" capture-output
