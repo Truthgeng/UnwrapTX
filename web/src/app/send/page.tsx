@@ -11,6 +11,7 @@ import { usePacks } from "@/components/LivePacks";
 import { explorerTx } from "@/lib/chain";
 import { money, tokenAmount } from "@/lib/format";
 import { buildGiftLink, saveSent, type GiftDetails } from "@/lib/link";
+import DemoWalletButton, { useDemoWallet } from "@/components/DemoWalletButton";
 import { currencySymbol, THEMES, themeByKey } from "@/lib/packs";
 
 type OpenMode = "christmas" | "now" | "demo" | "date";
@@ -48,6 +49,7 @@ export default function SendPage() {
   const { connection } = useConnection();
   const wallet = useWallet();
   const { setVisible } = useWalletModal();
+  const { isDemo } = useDemoWallet();
   const [balance, setBalance] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -55,7 +57,11 @@ export default function SendPage() {
 
   useEffect(() => {
     if (!wallet.publicKey) return setBalance(null);
-    connection.getBalance(wallet.publicKey).then((b) => setBalance(b / LAMPORTS_PER_SOL)).catch(() => setBalance(null));
+    const pk = wallet.publicKey;
+    const load = () => connection.getBalance(pk).then((b) => setBalance(b / LAMPORTS_PER_SOL)).catch(() => setBalance(null));
+    load();
+    window.addEventListener("unwrap:demo-funded", load);
+    return () => window.removeEventListener("unwrap:demo-funded", load);
   }, [wallet.publicKey, connection, step]);
 
   const selectedPack = asset.startsWith("pack:") ? packs?.packs.find((p) => `pack:${p.key}` === asset) : null;
@@ -278,7 +284,12 @@ export default function SendPage() {
                 <Row k="Opens" v={openLabel} />
                 <Row k="Network" v="Solana devnet (test tokens, no real money)" />
               </dl>
-              {wallet.publicKey && balance != null && balance < 0.05 && (
+              {isDemo && balance != null && balance < 0.03 && (
+                <p className="mt-4 rounded-xl border border-[var(--color-line)] bg-[var(--color-gecko-tint)] p-3 text-sm text-[var(--color-gecko-deep)]">
+                  Topping up your demo wallet with free devnet SOL. This takes a few seconds.
+                </p>
+              )}
+              {!isDemo && wallet.publicKey && balance != null && balance < 0.05 && (
                 <p className="mt-4 rounded-xl border border-[var(--color-prize)] bg-[#fff8db] p-3 text-sm">
                   Your wallet has {balance.toFixed(3)} devnet SOL. Get free devnet SOL at{" "}
                   <a className="underline" href="https://faucet.solana.com" target="_blank" rel="noreferrer">faucet.solana.com</a>, and set Phantom to devnet.
@@ -288,6 +299,12 @@ export default function SendPage() {
               <button className="btn btn-gecko mt-6 w-full" disabled={busy} onClick={send}>
                 {!wallet.publicKey ? "Connect wallet to send" : busy ? "Wrapping…" : "Wrap and send"}
               </button>
+              {!wallet.publicKey && (
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-sm text-[var(--color-mute)]">
+                  <span>No wallet?</span>
+                  <DemoWalletButton className="btn btn-ghost !py-2 text-sm" label="Use a demo wallet" />
+                </div>
+              )}
               <p className="mt-3 text-xs text-[var(--color-dim)]">
                 You pay the gift&apos;s value in devnet SOL at the real SOL price. Unwrap issues a test token pegged to {assetSymbol || "the asset"} and locks it in the escrow program, in one transaction.
               </p>

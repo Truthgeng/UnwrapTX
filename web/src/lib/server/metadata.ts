@@ -2,7 +2,7 @@
 // symbol and logo instead of "Unknown Token". Uses the Metaplex Token
 // Metadata program (CreateMetadataAccountV3), encoded by hand.
 import "server-only";
-import { PublicKey, SystemProgram, TransactionInstruction } from "@solana/web3.js";
+import { Connection, PublicKey, SystemProgram, TransactionInstruction } from "@solana/web3.js";
 import { parseAsset } from "@/lib/packs";
 
 export const TOKEN_METADATA_PROGRAM = new PublicKey("metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s");
@@ -65,4 +65,10 @@ export function createMetadataIx(p: { mint: PublicKey; mintAuthority: PublicKey;
     ],
     data,
   });
+}
+
+let live: boolean | null = null;
+export async function metadataProgramLive(conn: Connection) {
+  if (live === null) live = !!(await conn.getAccountInfo(TOKEN_METADATA_PROGRAM))?.executable;
+  return live;
 }

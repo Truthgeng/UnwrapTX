@@ -182,6 +182,23 @@ async function main() {
     assert.equal(mine.json.gifts.length, 3);
     ok("My gifts lists all 3 gifts from the chain");
 
+    const board = await api(`/api/gifts?wallet=${sender.publicKey.toBase58()}&currency=ngn`);
+    assert.equal(board.json.totals.sentCount, 3);
+    assert.equal(board.json.totals.peopleGifted, 2);
+    assert.equal(board.json.totals.waitingToBeClaimed, 1);
+    assert.ok(board.json.totals.sentValueNow > 0);
+    const theirs = await api(`/api/gifts?wallet=${recipient.publicKey.toBase58()}&currency=ngn`);
+    assert.equal(theirs.json.totals.receivedCount, 1);
+    assert.equal(theirs.json.totals.peopleWhoGiftedYou, 1);
+    assert.equal(theirs.json.received[0].asset.key, "gold");
+    ok("dashboard: 3 sent, 2 people gifted, 1 waiting; the recipient sees 1 gift from 1 person");
+
+    const early2 = await api("/api/gift/reclaim", { gift: gold2.gift, sender: sender.publicKey.toBase58() });
+    assert.equal(early2.status, 409);
+    const notMine = await api("/api/gift/reclaim", { gift: gold2.gift, sender: Keypair.generate().publicKey.toBase58() });
+    assert.equal(notMine.status, 403);
+    ok("take-back is refused before 90 days and for anyone but the sender");
+
     const tooBig = await api("/api/gift/prepare", {
       sender: sender.publicKey.toBase58(),
       claimKey: Keypair.generate().publicKey.toBase58(),

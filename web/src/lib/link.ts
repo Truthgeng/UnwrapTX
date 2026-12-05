@@ -54,3 +54,31 @@ export function saveSent(g: SentGift) {
     localStorage.setItem(STORE, JSON.stringify([g, ...all].slice(0, 200)));
   } catch {}
 }
+
+// Gifts opened in this browser, so the dashboard can show gifts waiting for you
+// before they are claimed to a wallet.
+export type InboxGift = { gift: string; link: string; details: GiftDetails; firstSeen: number };
+const INBOX = "unwrap.inbox.v1";
+
+export function loadInbox(): InboxGift[] {
+  try {
+    return JSON.parse(localStorage.getItem(INBOX) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+export function saveInbox(g: Omit<InboxGift, "firstSeen">) {
+  try {
+    const all = loadInbox();
+    const prev = all.find((x) => x.gift === g.gift);
+    const rest = all.filter((x) => x.gift !== g.gift);
+    localStorage.setItem(INBOX, JSON.stringify([{ ...g, firstSeen: prev?.firstSeen ?? Math.floor(Date.now() / 1000) }, ...rest].slice(0, 200)));
+  } catch {}
+}
+
+/** Opens the same page inside Phantom's in-app browser (for phones). */
+export function phantomBrowseUrl(href: string) {
+  const origin = new URL(href).origin;
+  return `https://phantom.app/ul/browse/${encodeURIComponent(href)}?ref=${encodeURIComponent(origin)}`;
+}

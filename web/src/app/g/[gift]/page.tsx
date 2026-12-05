@@ -12,7 +12,8 @@ import GrowthChart from "@/components/GrowthChart";
 import ShareCard from "@/components/ShareCard";
 import { explorerAddr, explorerTx } from "@/lib/chain";
 import { dateLabel, money, pct, shortAddr, tokenAmount } from "@/lib/format";
-import { readGiftHash, type GiftDetails } from "@/lib/link";
+import { loadSent, phantomBrowseUrl, readGiftHash, saveInbox, type GiftDetails } from "@/lib/link";
+import DemoWalletButton from "@/components/DemoWalletButton";
 import { themeByKey } from "@/lib/packs";
 import type { Keypair } from "@solana/web3.js";
 
@@ -50,6 +51,8 @@ export default function GiftPage() {
     const h = readGiftHash(window.location.hash);
     setKey(h.key);
     setDetails(h.details);
+    // Remember gifts opened here (not ones this browser sent) for the dashboard.
+    if (h.key && h.details && !loadSent().some((x) => x.gift === gift)) saveInbox({ gift, link: window.location.href, details: h.details });
     try { setRevealed(localStorage.getItem(seenKey(gift)) === "1"); } catch {}
     setReady(true);
   }, [gift]);
@@ -231,7 +234,14 @@ function ClaimPanel({ story, linkKey, onClaimed }: { story: Story; linkKey: Keyp
   const [error, setError] = useState<string | null>(null);
   const [sig, setSig] = useState<string | null>(null);
 
-  useEffect(() => { if (publicKey && !addr) setAddr(publicKey.toBase58()); }, [publicKey, addr]);
+  useEffect(() => { if (publicKey) setAddr(publicKey.toBase58()); }, [publicKey]);
+  // On a phone inside WhatsApp or X there is no wallet, so offer Phantom's browser.
+  const [noInjectedWallet, setNoInjected] = useState(false);
+  useEffect(() => {
+    const w = window as any;
+    const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    setNoInjected(mobile && !w.phantom?.solana && !w.solana);
+  }, []);
 
   if (story.status === "claimed") {
     return (
@@ -286,7 +296,20 @@ function ClaimPanel({ story, linkKey, onClaimed }: { story: Story; linkKey: Keyp
         <div className="mt-4 space-y-3">
           <p className="text-sm text-[var(--color-mute)]">Move it to your own Solana wallet. Unwrap pays the network fee.</p>
           <input className="field font-mono text-xs" placeholder="Your Solana wallet address" value={addr} onChange={(e) => setAddr(e.target.value)} />
-          {!publicKey && <button className="text-xs underline text-[var(--color-mute)]" onClick={() => setVisible(true)}>Or connect a wallet to fill it in</button>}
+          {!publicKey && (
+            <div className="space-y-2 text-xs text-[var(--color-mute)]">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                <button className="underline" onClick={() => setVisible(true)}>Connect a wallet to fill it in</button>
+                <span>or</span>
+                <DemoWalletButton className="underline" label="use a demo wallet" />
+              </div>
+              {noInjectedWallet && (
+                <a className="btn btn-night w-full !py-2 text-sm" href={phantomBrowseUrl(window.location.href)}>
+                  Open this gift in Phantom
+                </a>
+              )}
+            </div>
+          )}
           {error && <p className="text-sm text-[var(--color-down)]">{error}</p>}
           <button className="btn btn-gecko w-full" disabled={busy || addr.trim().length < 32} onClick={claim}>
             {busy ? "Claiming…" : "Claim my gift"}

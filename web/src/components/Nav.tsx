@@ -17,8 +17,8 @@ export default function Nav() {
           </Link>
           <nav className="flex flex-nowrap items-center gap-1 md:gap-2">
             <span className="chip chip-sol mono hidden lg:inline-flex">Solana devnet</span>
-            <Link href="/gifts" className="hidden whitespace-nowrap rounded-full px-3 py-2 text-sm text-[var(--color-mute)] hover:text-[var(--color-ink)] sm:inline">
-              My gifts
+            <Link href="/gifts" className="whitespace-nowrap rounded-full px-2 py-2 text-sm text-[var(--color-mute)] hover:text-[var(--color-ink)] sm:px-3">
+              Your gifts
             </Link>
             <Link href="/send" className="btn btn-gecko !px-4 !py-2 text-sm">
               Send a gift

@@ -17,6 +17,9 @@ Built for **Long Tail**, the Coingecko API x Superteam hackathon on Solana (Cons
 5. **Send the link**: on WhatsApp or anywhere. The recipient sees a wrapped box and a countdown. The contents stay hidden until it opens.
 6. **They unwrap it**: value then, value now, growth, chart. They can keep it in the link with no wallet, or claim it to any Solana wallet with no SOL needed.
 7. **Share card**: "My Christmas gift grew 12%", made in the browser. It never shows the link.
+8. **Your gifts dashboard**: how many gifts you sent, how many people you gifted, how many gifts you received and from how many people, and what it all is worth now against what it was worth when sent. Sent and Received tabs, copy-link, and "take it back" once a gift has sat unclaimed for 90 days.
+9. **No wallet needed to try it**: a built-in demo wallet, topped up with a little devnet SOL by Unwrap, works for sending, claiming and the dashboard.
+10. **Made for phones**: gift links show a preview card in WhatsApp and X, and an "Open in Phantom" button moves the gift from an in-app browser into Phantom.
 
 | Send | Locked | Unwrapped |
 | --- | --- | --- |
@@ -34,7 +37,8 @@ Coingecko is the source of every number a sender or recipient sees. All calls ru
 | Any-token price and pools | `/onchain/networks/solana/tokens/{address}?include=top_pools` |
 | Any-token safety check: GT Score, mint and freeze authority, top-10 holder share | `/onchain/networks/solana/tokens/{address}/info` |
 | Any-token growth chart | `/onchain/networks/solana/pools/{pool}/ohlcv/{hour,day}` |
-| USD to local currency for any-token gifts | `/exchange_rates` |
+| USD to local currency for any-token gifts and dashboard totals | `/exchange_rates` |
+| Logos for the test tokens' wallet metadata | `/coins/markets` |
 
 The safety check blocks a token unless it has at least $50,000 of pool liquidity and renounced mint and freeze authority. It also blocks tokens whose main pool is under 7 days old, whose top 10 wallets hold over 50%, or whose GT Score is under 40. Tokens that pass are labelled **High risk** for both sender and recipient. The rules, verdict and growth figures are Unwrap's own calculations, not Coingecko fields. Coingecko data is attributed wherever it is shown.
 
@@ -51,7 +55,19 @@ The safety check blocks a token unless it has at least $50,000 of pool liquidity
 - **The gift link is the key.** Each gift has a fresh keypair; its public key is stored on chain as the claim key and its secret sits after `#` in the link, so it never reaches the server.
 - **One transaction to send.** The server prices the gift, creates the pegged test token if needed, and mints it to the sender. In the same transaction the sender pays the gift's value in devnet SOL (at the real SOL price) and deposits into escrow. The server signs as mint authority; the wallet signs the rest.
 - **No SOL to claim.** A relayer key pays the claim fee and the recipient's token account rent. It never holds gifts.
-- **Wallets**: Phantom and any Wallet Standard wallet through `@solana/wallet-adapter`.
+- **Wallets**: Phantom and any Wallet Standard wallet through `@solana/wallet-adapter`, plus a built-in demo wallet (a browser-held devnet key, topped up with 0.1 devnet SOL with per-visitor and reserve caps).
+- **Dashboard straight from chain**: `getProgramAccounts` with `memcmp` filters on the Gift account's `sender` and `recipient` fields.
+- **Readable test tokens**: each test token gets Metaplex token metadata (for example "Bitcoin (Unwrap devnet)", BTC, with the Coingecko logo), so wallets don't show "Unknown Token".
+
+## Going to mainnet
+
+The escrow program, links, claims, dashboard and Coingecko pricing stay as they are. Two things change:
+
+1. **Real assets instead of test tokens.** At send, the sender's SOL or USDC is swapped into the real token through Jupiter in the same transaction, and that token goes into escrow:
+   - Bitcoin: cbBTC (Coinbase wrapped BTC on Solana)
+   - Gold, Apple, S&P 500: the Backed xStock tokens (GLDx, AAPLx, SPYx)
+   - SOL, USDC and approved Solana tokens: the token itself
+2. **No demo wallet and no faucet top-ups.** Senders use their own wallet. The relayer still pays claim fees, funded from a small send fee.
 
 ## Tests
 

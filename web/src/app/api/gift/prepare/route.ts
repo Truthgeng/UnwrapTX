@@ -17,7 +17,7 @@ import { giftPda, testMintFor, vaultPda } from "@/lib/chain";
 import { CURRENCIES, MAX_GIFT_USD, MIN_GIFT_USD, parseAsset, TEST_DECIMALS } from "@/lib/packs";
 import { quote } from "@/lib/server/pricing";
 import { authority, connection, program } from "@/lib/server/solana";
-import { createMetadataIx, metadataPda, metadataUri, tokenLabel } from "@/lib/server/metadata";
+import { createMetadataIx, metadataPda, metadataProgramLive, metadataUri, tokenLabel } from "@/lib/server/metadata";
 
 const MAX_LOCK_SECS = 5 * 365 * 24 * 3600;
 
@@ -76,7 +76,8 @@ export async function POST(req: NextRequest) {
       );
     }
     // Give the test token a name and logo so wallets don't show "Unknown Token".
-    if (!(await conn.getAccountInfo(metadataPda(mint)))) {
+    // Skipped on clusters without the Metaplex program, such as a bare local validator.
+    if ((await metadataProgramLive(conn)) && !(await conn.getAccountInfo(metadataPda(mint)))) {
       const label = tokenLabel(assetRef, { name: q.name, symbol: q.symbol });
       const origin = process.env.SITE_URL || req.nextUrl.origin;
       tx.add(createMetadataIx({ mint, mintAuthority: auth.publicKey, payer: sender, updateAuthority: auth.publicKey, ...label, uri: metadataUri(origin, assetRef) }));

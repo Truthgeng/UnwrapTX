@@ -7,6 +7,8 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Unwrap: gifts that grow",
   description: "Gift Bitcoin, gold or a slice of Apple, priced in your currency, locked until the day it opens.",
+  metadataBase: new URL(process.env.SITE_URL || "https://unwraptx.vercel.app"),
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#fbf9f7", width: "device-width", initialScale: 1 };
