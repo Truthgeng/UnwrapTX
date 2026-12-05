@@ -18,9 +18,11 @@ export function GiftCard({ title, line, chip }: { title: string; line: string; c
     >
       <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 34, fontWeight: 700 }}>
-          <div style={{ width: 44, height: 44, borderRadius: 12, background: "#4BCC00", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <div style={{ width: 24, height: 18, background: "#19412D", borderRadius: 3, display: "flex" }} />
-          </div>
+          <svg width="52" height="52" viewBox="0 0 32 32" fill="none">
+            <rect x="1" y="1" width="30" height="30" rx="9" fill="#020817" />
+            <path d="M16 15c-3.5-5-8-5-8-2s4.5 3 8 2Zm0 0c3.5-5 8-5 8-2s-4.5 3-8 2Z" stroke="#4bcc00" strokeWidth="2" strokeLinejoin="round" />
+            <path d="M16 15l-4 9M16 15l4 9" stroke="#4bcc00" strokeWidth="2" strokeLinecap="round" />
+          </svg>
           Unwrap
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: 640 }}>
