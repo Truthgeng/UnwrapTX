@@ -363,7 +363,7 @@ function Done({ done, currency }: { done: { link: string; signature: string; sum
         </p>
       </div>
       <p className="mt-4 text-sm text-[var(--color-mute)]">
-        Send this link privately. Whoever holds it can open the gift. It is saved in My gifts on this browser too.
+        Send this link privately. Whoever holds it can open the gift. It is saved in Your gifts on this browser too.
       </p>
       <div className="mt-3 break-all rounded-2xl border border-[var(--color-line)] bg-white p-3 font-mono text-xs">{done.link}</div>
       <div className="mt-4 flex flex-wrap gap-2">
@@ -387,7 +387,7 @@ function Done({ done, currency }: { done: { link: string; signature: string; sum
       <p className="mt-5 text-xs text-[var(--color-dim)]">
         <a className="underline" href={explorerTx(done.signature)} target="_blank" rel="noreferrer">View the transaction on Solana Explorer</a>
         {" · "}
-        <Link className="underline" href="/gifts">My gifts</Link>
+        <Link className="underline" href="/gifts">Your gifts</Link>
       </p>
     </div>
   );
