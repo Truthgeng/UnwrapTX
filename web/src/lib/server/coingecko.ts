@@ -114,3 +114,14 @@ export async function coinImage(id: string) {
   const r = await cg<{ image?: string }[]>("/coins/markets", { vs_currency: "usd", ids: id }, 86400);
   return r[0]?.image ?? null;
 }
+
+/** /coins/{id}: the coin's Solana mint and decimals, if it has one. */
+export async function solanaPlatform(id: string) {
+  const r = await cg<{ symbol: string; detail_platforms?: Record<string, { contract_address?: string; decimal_place?: number | null }> }>(
+    `/coins/${id}`,
+    { localization: "false", tickers: "false", market_data: "false", community_data: "false", developer_data: "false" },
+    86400,
+  );
+  const p = r.detail_platforms?.solana;
+  return p?.contract_address ? { mint: p.contract_address, decimals: p.decimal_place ?? null, symbol: r.symbol.toUpperCase() } : null;
+}

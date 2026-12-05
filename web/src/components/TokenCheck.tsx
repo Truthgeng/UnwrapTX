@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import DataCredit from "@/components/DataCredit";
 
 export type SafetyReport = {
   address: string;
@@ -73,8 +74,9 @@ export default function TokenCheck({ onResult, selected }: { onResult: (r: Safet
             {report.verdict === "blocked"
               ? "This token cannot be wrapped. A gift should never be something that can be rugged or frozen."
               : "This token passed. It will be labelled high risk for you and the person who opens it."}{" "}
-            Checks run on Coingecko onchain data; the verdict is Unwrap&apos;s.
+            The verdict is Unwrap&apos;s.
           </p>
+          <DataCredit kind="onchain" className="mt-1" />
         </div>
       )}
     </div>

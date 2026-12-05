@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import DataCredit from "@/components/DataCredit";
 import Link from "next/link";
 import { Transaction } from "@solana/web3.js";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
@@ -175,6 +176,7 @@ export default function Dashboard() {
         </>
       )}
 
+      {publicKey && t && (t.sentCount > 0 || t.receivedCount > 0) && <DataCredit className="mt-2 text-right" />}
       {error && <p className="mt-4 rounded-xl border border-[rgba(255,58,51,0.35)] bg-[#fff6f5] p-3 text-sm text-[#b3201b]">{error}</p>}
       {notice && (
         <p className="mt-4 rounded-xl border border-[var(--color-line)] bg-white p-3 text-sm">

@@ -39,8 +39,9 @@ Coingecko is the source of every number a sender or recipient sees. All calls ru
 | Any-token growth chart | `/onchain/networks/solana/pools/{pool}/ohlcv/{hour,day}` |
 | USD to local currency for any-token gifts and dashboard totals | `/exchange_rates` |
 | Logos for the test tokens' wallet metadata | `/coins/markets` |
+| Mainnet preview: each asset's real Solana mint and decimals (cbBTC, GLDx, AAPLx, SPYx, USDC) | `/coins/{id}` (`detail_platforms.solana`) |
 
-The safety check blocks a token unless it has at least $50,000 of pool liquidity and renounced mint and freeze authority. It also blocks tokens whose main pool is under 7 days old, whose top 10 wallets hold over 50%, or whose GT Score is under 40. Tokens that pass are labelled **High risk** for both sender and recipient. The rules, verdict and growth figures are Unwrap's own calculations, not Coingecko fields. Coingecko data is attributed wherever it is shown.
+The safety check blocks a token unless it has at least $50,000 of pool liquidity and renounced mint and freeze authority. It also blocks tokens whose main pool is under 7 days old, whose top 10 wallets hold over 50%, or whose GT Score is under 40. Tokens that pass are labelled **High risk** for both sender and recipient. The rules, verdict and growth figures are Unwrap's own calculations, not Coingecko fields. Coingecko data is attributed next to the data on every screen that shows it ("Data provided by Coingecko", linked), and on-chain pool data is credited to GeckoTerminal, following Coingecko's attribution guide. The mainnet preview quote is credited to Jupiter, not Coingecko.
 
 ## How Solana is used
 
@@ -67,6 +68,7 @@ The escrow program, links, claims, dashboard and Coingecko pricing stay as they 
    - Bitcoin: cbBTC (Coinbase wrapped BTC on Solana)
    - Gold, Apple, S&P 500: the Backed xStock tokens (GLDx, AAPLx, SPYx)
    - SOL, USDC and approved Solana tokens: the token itself
+   The send screen already shows this path as a read-only **mainnet preview**: a live Jupiter quote (`lite-api.jup.ag/swap/v1/quote`) for what the same amount of SOL would buy of the real token, using the mint Coingecko lists for it. Nothing is swapped.
 2. **No demo wallet and no faucet top-ups.** Senders use their own wallet. The relayer still pays claim fees, funded from a small send fee.
 
 ## Tests

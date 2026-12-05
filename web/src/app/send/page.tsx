@@ -12,6 +12,8 @@ import { explorerTx } from "@/lib/chain";
 import { money, tokenAmount } from "@/lib/format";
 import { buildGiftLink, saveSent, type GiftDetails } from "@/lib/link";
 import DemoWalletButton, { useDemoWallet } from "@/components/DemoWalletButton";
+import DataCredit from "@/components/DataCredit";
+import MainnetQuote from "@/components/MainnetQuote";
 import { currencySymbol, THEMES, themeByKey } from "@/lib/packs";
 
 type OpenMode = "christmas" | "now" | "demo" | "date";
@@ -180,6 +182,7 @@ export default function SendPage() {
                 ))}
                 {!packs && !packsError && Array.from({ length: 6 }, (_, i) => <div key={i} className="h-[110px] animate-pulse rounded-2xl bg-[var(--color-grid)]" />)}
               </div>
+              <DataCredit className="mt-3" />
               <div className="mt-6 border-t border-[var(--color-line)] pt-6">
                 <h3 className="font-semibold">Or any Solana token</h3>
                 <p className="mt-1 text-sm text-[var(--color-mute)]">
@@ -228,6 +231,8 @@ export default function SendPage() {
                   About <b className="text-[var(--color-ink)]">{tokenAmount((amt / (tokenReport.priceUsd || 1)) / ((packs?.packs.find((p) => p.key === "usd")?.priceLocal ?? 1)))} {tokenReport.symbol}</b> at today&apos;s price.
                 </p>
               )}
+              {amt > 0 && <DataCredit kind={tokenReport ? "both" : "price"} className="mt-2" />}
+              {amt > 0 && <MainnetQuote asset={asset} currency={currency} amount={amt} />}
             </div>
           )}
 
@@ -284,6 +289,7 @@ export default function SendPage() {
                 <Row k="Opens" v={openLabel} />
                 <Row k="Network" v="Solana devnet (test tokens, no real money)" />
               </dl>
+              <DataCredit kind={asset.startsWith("token:") ? "both" : "price"} className="mt-2" />
               {isDemo && balance != null && balance < 0.03 && (
                 <p className="mt-4 rounded-xl border border-[var(--color-line)] bg-[var(--color-gecko-tint)] p-3 text-sm text-[var(--color-gecko-deep)]">
                   Topping up your demo wallet with free devnet SOL. This takes a few seconds.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import DataCredit from "@/components/DataCredit";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { PublicKey, Transaction } from "@solana/web3.js";
@@ -133,14 +134,21 @@ export default function GiftPage() {
               {details!.t === "christmas" && <Tree size={50} delay={1.1} className="mb-2 hidden min-[420px]:block" />}
             </div>
           </div>
-          <div className="chain flex flex-col items-center justify-center p-8 text-center md:p-10">
-            <span className="chip chip-sol mono !bg-white/10">Locked on Solana</span>
-            <p className="mt-5 text-white/70">It opens</p>
-            <p className="sol-text mt-1 text-2xl font-black tracking-tight md:text-3xl">
+          <div className="chain relative flex flex-col items-center justify-center overflow-hidden p-8 text-center md:p-10">
+            {details!.t === "christmas" && (
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-[center_top] opacity-35"
+                style={{ backgroundImage: "url(/xmas-tree.webp)", maskImage: "linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%)" }}
+              />
+            )}
+            <span className="chip chip-sol mono relative !bg-white/10">Locked on Solana</span>
+            <p className="relative mt-5 text-white/70">It opens</p>
+            <p className="sol-text relative mt-1 text-2xl font-black tracking-tight md:text-3xl">
               {new Date(story.unlockTs * 1000).toLocaleString("en-GB", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}
             </p>
-            <div className="mt-6"><Countdown dark to={story.unlockTs} onDone={() => setTimeout(() => load(false), 1500)} /></div>
-            <p className="mt-6 max-w-sm text-xs text-white/50">What&apos;s inside stays a surprise until then. An escrow program holds it; nobody can take it out early, not even the sender.</p>
+            <div className="relative mt-6"><Countdown dark to={story.unlockTs} onDone={() => setTimeout(() => load(false), 1500)} /></div>
+            <p className="relative mt-6 max-w-sm text-xs text-white/60">What&apos;s inside stays a surprise until then. An escrow program holds it; nobody can take it out early, not even the sender.</p>
           </div>
         </div>
       </Shell>
@@ -211,8 +219,9 @@ export default function GiftPage() {
           <div className="mt-6">
             <GrowthChart series={story.series!} currency={cur} sentTs={story.createdTs} />
             <p className="mt-2 text-xs text-[var(--color-dim)]">
-              {tokenAmount(story.tokens!)} {story.asset!.symbol} valued with Coingecko prices in {cur.toUpperCase()}. Data provided by CoinGecko; growth is Unwrap&apos;s calculation.
+              {tokenAmount(story.tokens!)} {story.asset!.symbol} valued in {cur.toUpperCase()}. Growth is Unwrap&apos;s calculation.
             </p>
+            <DataCredit kind={isToken ? "both" : "price"} className="mt-1" />
           </div>
         </div>
 

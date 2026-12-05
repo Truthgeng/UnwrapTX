@@ -1,7 +1,9 @@
 import Link from "next/link";
+import DataCredit from "@/components/DataCredit";
 import HeroCanvas from "@/components/HeroCanvas";
 import LivePacks from "@/components/LivePacks";
 import Tree from "@/components/Tree";
+import ChristmasBand from "@/components/ChristmasBand";
 
 export default function Home() {
   return (
@@ -59,6 +61,8 @@ export default function Home() {
         </div>
       </section>
 
+      <ChristmasBand />
+
       <section id="how" className="mx-auto max-w-[1240px] px-4 pb-16 pt-24 md:px-6">
         <p className="mono text-sm text-[var(--color-mute)]">How it works</p>
         <h2 className="mt-2 max-w-3xl text-3xl font-black tracking-[-0.03em] md:text-5xl">Wrap it today. It opens on the day.</h2>
@@ -88,6 +92,7 @@ export default function Home() {
             </Link>
           </div>
           <LivePacks />
+          <DataCredit className="mt-4" />
         </div>
       </section>
     </>
