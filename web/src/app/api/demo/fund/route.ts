@@ -13,7 +13,7 @@ const seen = new Map<string, number[]>(); // best effort, per server instance
 
 export async function POST(req: NextRequest) {
   try {
-    if (!(process.env.RPC_URL || "").includes("devnet")) return NextResponse.json({ error: "Demo wallets only run on devnet" }, { status: 403 });
+    if (!(process.env.RPC_URL || "").includes("devnet") && process.env.DEMO_FUND_ANY_CLUSTER !== "1") return NextResponse.json({ error: "Demo wallets only run on devnet" }, { status: 403 });
     const { wallet } = await req.json();
     const to = new PublicKey(wallet);
     const conn = connection();

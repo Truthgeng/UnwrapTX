@@ -168,8 +168,8 @@ export default function Dashboard() {
 
           {t && (t.sentCount > 0 || t.receivedCount > 0) && (
             <div className="mt-3 grid gap-3 md:grid-cols-2">
-              <ValueCard label="What you gave" atSend={t.sentValueAtSend} now={t.sentValueNow} currency={cur} />
-              <ValueCard label="What you got" atSend={t.receivedValueAtSend} now={t.receivedValueNow} currency={cur} />
+              {t.sentCount > 0 ? <ValueCard label="What you gave" atSend={t.sentValueAtSend} now={t.sentValueNow} currency={cur} /> : <EmptyValue label="What you gave" text="Nothing sent from this wallet yet." />}
+              {t.receivedCount > 0 ? <ValueCard label="What you got" atSend={t.receivedValueAtSend} now={t.receivedValueNow} currency={cur} /> : <EmptyValue label="What you got" text="Nothing claimed to this wallet yet." />}
             </div>
           )}
         </>
@@ -296,6 +296,15 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
       <div className="text-sm text-[var(--color-mute)]">{label}</div>
       <div className="mt-2 text-4xl font-bold tracking-tight">{value}</div>
       {sub && <div className="mt-1 text-xs text-[var(--color-dim)]">{sub}</div>}
+    </div>
+  );
+}
+
+function EmptyValue({ label, text }: { label: string; text: string }) {
+  return (
+    <div className="glass p-5">
+      <div className="text-sm text-[var(--color-mute)]">{label}</div>
+      <div className="mt-2 text-sm text-[var(--color-dim)]">{text}</div>
     </div>
   );
 }
