@@ -8,7 +8,10 @@ export default function ShareCard({ from, assetName, change, valueNow, theme }: 
   const ref = useRef<HTMLCanvasElement>(null);
   const [url, setUrl] = useState<string | null>(null);
   const label = themeByKey(theme).label;
-  const headline = change >= 0 ? `My ${label.toLowerCase()} gift grew ${(change * 100).toFixed(1)}%` : `My ${label.toLowerCase()} gift`;
+  const kind = ({ christmas: "Christmas gift", birthday: "birthday gift", newyear: "New Year gift", thanks: "thank-you gift" } as Record<string, string>)[theme] ?? "gift";
+  void label;
+  // Only claim growth once it shows at one decimal place.
+  const headline = change >= 0.0005 ? `My ${kind} grew ${(change * 100).toFixed(1)}%` : `My ${kind}`;
 
   useEffect(() => {
     const c = ref.current!;

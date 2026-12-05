@@ -21,9 +21,9 @@ Built for **Long Tail**, the Coingecko API x Superteam hackathon on Solana (Cons
 9. **No wallet needed to try it**: a built-in demo wallet, topped up with a little devnet SOL by Unwrap, works for sending, claiming and the dashboard.
 10. **Made for phones**: gift links show a preview card in WhatsApp and X, and an "Open in Phantom" button moves the gift from an in-app browser into Phantom.
 
-| Send | Locked | Unwrapped |
+| Send, with the mainnet preview | Unwrapped gift | Your gifts dashboard |
 | --- | --- | --- |
-| ![Send](docs/send.png) | ![Locked](docs/gift-locked.png) | ![Story](docs/gift-story.png) |
+| ![Send](docs/send.png) | ![Gift](docs/gift.png) | ![Dashboard](docs/dashboard.png) |
 
 ## How Coingecko API is used
 
