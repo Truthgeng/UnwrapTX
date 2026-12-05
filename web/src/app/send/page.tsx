@@ -299,6 +299,11 @@ export default function SendPage() {
               <button className="btn btn-gecko mt-6 w-full" disabled={busy} onClick={send}>
                 {!wallet.publicKey ? "Connect wallet to send" : busy ? "Wrapping…" : "Wrap and send"}
               </button>
+              {isDemo && (
+                <p className="mt-3 text-center text-xs text-[var(--color-mute)]">
+                  Sending from your demo wallet{balance != null ? ` (${balance.toFixed(3)} devnet SOL)` : ""}. Switch to your own wallet from the wallet menu at the top.
+                </p>
+              )}
               {!wallet.publicKey && (
                 <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-sm text-[var(--color-mute)]">
                   <span>No wallet?</span>

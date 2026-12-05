@@ -3,6 +3,7 @@ import "./globals.css";
 import Providers from "./providers";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import Decorations from "@/components/Decorations";
 
 export const metadata: Metadata = {
   title: "Unwrap: gifts that grow",
@@ -28,6 +29,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Nav />
           <main>{children}</main>
           <Footer />
+          <Decorations />
+          <div id="fx-layer" aria-hidden className="pointer-events-none fixed inset-0 z-[60]" />
         </Providers>
       </body>
     </html>

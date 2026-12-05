@@ -52,7 +52,7 @@ export class DemoWalletAdapter extends BaseSignerWalletAdapter {
     return this._connecting;
   }
   get readyState() {
-    return typeof window === "undefined" ? WalletReadyState.Unsupported : WalletReadyState.Loadable;
+    return typeof window === "undefined" ? WalletReadyState.Unsupported : WalletReadyState.Installed; // listed with installed wallets, not under "More options"
   }
 
   async connect() {

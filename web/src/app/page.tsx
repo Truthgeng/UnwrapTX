@@ -1,15 +1,18 @@
 import Link from "next/link";
 import HeroCanvas from "@/components/HeroCanvas";
 import LivePacks from "@/components/LivePacks";
+import Tree from "@/components/Tree";
 
 export default function Home() {
   return (
     <>
       <section className="relative mx-auto max-w-[1240px] px-4 pt-28 md:px-6 md:pt-36">
         <div className="rise text-center">
-          <div className="mono mx-auto mb-6 flex w-fit items-center gap-2 text-xs text-[var(--color-mute)]">
+          <div className="mono mx-auto mb-6 flex w-fit items-end gap-2 text-xs text-[var(--color-mute)]">
+            <Tree size={22} className="hidden sm:block" />
             <span className="chip chip-gecko">Prices from Coingecko data</span>
             <span className="chip chip-sol">Runs on Solana</span>
+            <Tree size={22} delay={1.3} className="hidden sm:block" />
           </div>
           <h1 className="mx-auto max-w-4xl text-[46px] font-black leading-[0.95] tracking-[-0.045em] text-[var(--color-ink)] sm:text-7xl md:text-[92px]">
             Give a gift that grows.
@@ -46,7 +49,9 @@ export default function Home() {
 
         <div className="mx-auto mt-10 grid max-w-[1000px] grid-cols-1 items-stretch gap-3 sm:grid-cols-3">
           <Fact label="Gift packs" value="6 + any token" />
-          <div className="prize flex flex-col items-center justify-center px-6 py-5 text-center">
+          <div className="prize relative flex flex-col items-center justify-center overflow-hidden px-6 py-5 text-center">
+            <Tree size={26} className="absolute bottom-2 left-3 opacity-90" />
+            <Tree size={20} delay={1.4} className="absolute bottom-2 right-3 opacity-90" />
             <span className="mono text-sm">Opens by default</span>
             <span className="mono text-3xl font-semibold tracking-tight md:text-4xl">25 Dec, 00:00</span>
           </div>

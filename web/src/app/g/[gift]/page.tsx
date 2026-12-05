@@ -14,6 +14,8 @@ import { explorerAddr, explorerTx } from "@/lib/chain";
 import { dateLabel, money, pct, shortAddr, tokenAmount } from "@/lib/format";
 import { loadSent, phantomBrowseUrl, readGiftHash, saveInbox, type GiftDetails } from "@/lib/link";
 import DemoWalletButton from "@/components/DemoWalletButton";
+import Tree from "@/components/Tree";
+import { celebrate } from "@/lib/celebrate";
 import { themeByKey } from "@/lib/packs";
 import type { Keypair } from "@solana/web3.js";
 
@@ -75,6 +77,7 @@ export default function GiftPage() {
 
   async function unwrap() {
     setOpening(true);
+    setTimeout(() => celebrate(document.getElementById("gift-box")), 380); // as the lid lifts
     await new Promise((r) => setTimeout(r, 950)); // let the lid lift
     try { localStorage.setItem(seenKey(gift), "1"); } catch {}
     setRevealed(true);
@@ -124,7 +127,11 @@ export default function GiftPage() {
           <div className="glass flex flex-col items-center justify-center p-8 text-center md:p-10">
             <p className="mono text-sm text-[var(--color-mute)]">{theme.greeting}</p>
             <h1 className="mt-1 text-3xl font-black tracking-[-0.03em] md:text-4xl">{details!.f} sent you a gift</h1>
-            <div className="mt-8"><GiftBox theme={details!.t} size={210} /></div>
+            <div className="mt-8 flex items-end justify-center gap-4">
+              {details!.t === "christmas" && <Tree size={38} className="mb-2 hidden min-[420px]:block" />}
+              <GiftBox theme={details!.t} size={210} />
+              {details!.t === "christmas" && <Tree size={50} delay={1.1} className="mb-2 hidden min-[420px]:block" />}
+            </div>
           </div>
           <div className="chain flex flex-col items-center justify-center p-8 text-center md:p-10">
             <span className="chip chip-sol mono !bg-white/10">Locked on Solana</span>
@@ -147,7 +154,11 @@ export default function GiftPage() {
         <div className="glass p-8 text-center md:p-12">
           <p className="text-sm text-[var(--color-mute)]">{theme.greeting}</p>
           <h1 className="mt-1 text-3xl font-black tracking-[-0.03em] md:text-4xl">Your gift from {details!.f} is ready</h1>
-          <div className="my-8"><GiftBox open={opening} theme={details!.t} size={230} /></div>
+          <div className="my-8 flex items-end justify-center gap-4 sm:gap-8">
+            {details!.t === "christmas" && <Tree size={40} className="mb-2 hidden min-[420px]:block" />}
+            <div id="gift-box"><GiftBox open={opening} theme={details!.t} size={230} /></div>
+            {details!.t === "christmas" && <Tree size={54} delay={1.1} className="mb-2 hidden min-[420px]:block" />}
+          </div>
           <button className="btn btn-gecko !px-8 !py-4 text-base" onClick={unwrap} disabled={opening}>
             {opening ? "Unwrapping…" : "Unwrap it"}
           </button>
