@@ -108,3 +108,9 @@ export async function poolCloses(pool: string, timeframe: "day" | "hour", limit 
   );
   return r.data.attributes.ohlcv_list.map((c) => [c[0], c[4]] as [number, number]).sort((a, b) => a[0] - b[0]);
 }
+
+/** /coins/markets: the coin's logo URL. */
+export async function coinImage(id: string) {
+  const r = await cg<{ image?: string }[]>("/coins/markets", { vs_currency: "usd", ids: id }, 86400);
+  return r[0]?.image ?? null;
+}
