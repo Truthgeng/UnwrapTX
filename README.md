@@ -4,7 +4,7 @@ Gift someone Bitcoin, gold, a slice of Apple stock or the S&P 500, priced in nai
 
 Built for **Long Tail**, the Coingecko API x Superteam hackathon on Solana (Consumer Apps track).
 
-Live app (devnet): https://unwraptx.vercel.app
+Live app (devnet): https://unwraptx.vercel.app · Demo video: https://x.com/heistruthx/status/2129803087212589477
 
 > **Devnet demo.** Real Bitcoin, gold and stocks do not exist on devnet, so each gift is a test token Unwrap mints, pegged to the real asset's live Coingecko price. Every price, local-currency value and chart is real Coingecko data. The escrow, time lock and claims are real Solana transactions. On mainnet the only change is that the sender's payment buys the real asset through Jupiter instead of minting a test token.
 
