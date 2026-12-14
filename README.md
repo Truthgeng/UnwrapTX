@@ -4,6 +4,8 @@ Gift someone Bitcoin, gold, a slice of Apple stock or the S&P 500, priced in nai
 
 Built for **Long Tail**, the Coingecko API x Superteam hackathon on Solana (Consumer Apps track).
 
+Live app (devnet): https://unwraptx.vercel.app
+
 > **Devnet demo.** Real Bitcoin, gold and stocks do not exist on devnet, so each gift is a test token Unwrap mints, pegged to the real asset's live Coingecko price. Every price, local-currency value and chart is real Coingecko data. The escrow, time lock and claims are real Solana transactions. On mainnet the only change is that the sender's payment buys the real asset through Jupiter instead of minting a test token.
 
 ![Home](docs/home.png)
@@ -82,6 +84,13 @@ npm test                         # program tests
 cd web && npm run build && npx tsx tests/e2e.ts
 ```
 
+Checks against the live site and the devnet program (run from `web`):
+
+- `npx tsx tests/live.ts <sender-keypair.json>`: sends, opens and claims a real devnet gift through the deployed site. The sender needs about 0.1 devnet SOL.
+- `npx tsx tests/demo-gift.ts <sender-keypair.json> <asset> <naira> <open-in-minutes> [from] [note]`: sends one real devnet gift and prints its full link.
+- `node tests/ui-live.mjs [outdir]`: browser walk-through with the demo wallet on a phone-sized screen: send a gift, check the dashboard, open and claim it.
+- `npx tsx tests/demo-server.ts`: runs the app on the local validator with the Coingecko stand-in and prints sample gift links, for screenshots without devnet or an API key.
+
 ## Run it
 
 ### 1. Deploy the program to devnet (once)
@@ -107,6 +116,8 @@ npm run setup-devnet              # creates the server key, prints the two env l
 npm run dev                       # http://localhost:3000
 ```
 
+`setup-devnet` saves the server key to `web/authority.json`. That file is gitignored: keep it on your machine and only paste its values into `.env.local` or Vercel. `JUPITER_API_KEY` is optional; without it the mainnet preview uses Jupiter's keyless lite endpoint.
+
 Set Phantom to devnet (Settings, Developer settings, Testnet mode) and get devnet SOL to send a gift.
 
 ### 3. Deploy to Vercel
@@ -121,7 +132,7 @@ Unwrap follows the Long Tail hackathon look, with colours taken from each brand'
 - **Coingecko** (coingecko.com): green #4BCC00 with deep green #19412D text for actions and prices, lime tints #E8FCC9 and #A6EF5F, red #FF3A33 for losses and the Christmas ribbon. Inter type.
 - **Solana** (solana.com): night #0D0C11 with a lavender #CA9FF5 to mint #55E9AB edge for everything on chain: the lock, the escrow, the countdown.
 
-Unwrap keeps its own name and mark; Coingecko appears only as the data credit. Respects `prefers-reduced-motion`.
+Christmas touches: trees, a night band with a tree photo, and a confetti burst when a gift opens. Unwrap keeps its own name and mark (favicon, Apple touch icon and the logo on link preview cards); Coingecko appears only as the data credit. Respects `prefers-reduced-motion`.
 
 ## Not financial advice
 
